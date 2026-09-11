@@ -20,3 +20,9 @@ La definizione riportata in alto consente di mettere in luce le quattro componen
 - **Metodi**: visto il bisogno di usare metodologie analitiche particolari, spesso non tradizionali, per la loro analisi;
 - **Impatto**: i Big Data impattano, attraverso prodotti e servizi, sulla vita dell’essere umano e sul suo modo di lavorare, creando (o proponendosi di creare) del valore.\
 ![Modello ITMI](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/modello-itmi.jpg)
+
+Le tre caratteristiche fondamentali dei Big Data possono essere riassunte con le 3V:
+- **Volume**: si dispone di una grande quantità di dati che richiede spazio di archiviazione sempre crescente;
+- **Velocità**: possiedono una quantità di dati che sta incrementando ad una velocità sempre maggiore;
+- **Varietà**: si hanno dati che vengono generati in diversi formati.
+
