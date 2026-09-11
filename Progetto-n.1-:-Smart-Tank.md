@@ -1,7 +1,7 @@
 ## Smart Tank (WIP)
 Recipiente d'acqua intelligente
 
-## Materiale utilizzato:
+## Materiale utilizzato
 - Arduino UNO R2 WiFi;
 - Breadboard;
 - Cavo seriale (Type-B maschio, Type-A maschio);
