@@ -13,6 +13,7 @@ I **sensori** spesso lavorano insieme ad un altro dispositivo chiamato **attuato
 
 # Big Data
 > _“I Big Data rappresentano una raccolta di dati così estesa in termini di volume, velocità e varietà da richiedere tecnologie e metodi analitici specifici per l’estrazione di valore”_ ⁓ **Dan Ariely**
+
 La definizione riportata in alto consente di mettere in luce le quattro componenti fondamentali del concetto di Big Data, ovvero:
 - **Informazione**: In quanto per Big Data si intende un numero (inesatto) che indica una notevole quantità di dati, organizzati allo scopo di estrarne il contenuto informativo;
 - **Tecnologia**: data l’esigenza di dotarsi di strumenti tecnologici specifici per l’utilizzo di questi dati;
