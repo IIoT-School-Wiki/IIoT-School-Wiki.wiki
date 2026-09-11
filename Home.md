@@ -21,8 +21,27 @@ La definizione riportata in alto consente di mettere in luce le quattro componen
 - **Impatto**: i Big Data impattano, attraverso prodotti e servizi, sulla vita dell’essere umano e sul suo modo di lavorare, creando (o proponendosi di creare) del valore.\
 ![Modello ITMI](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/modello-itmi.jpg)
 
-Le tre caratteristiche fondamentali dei Big Data possono essere riassunte con le 3V:
+Le **tre caratteristiche** fondamentali dei **Big Data** possono essere riassunte con le 3V:
 - **Volume**: si dispone di una grande quantità di dati che richiede spazio di archiviazione sempre crescente;
 - **Velocità**: possiedono una quantità di dati che sta incrementando ad una velocità sempre maggiore;
 - **Varietà**: si hanno dati che vengono generati in diversi formati.
 
+# L'archivio dei Big Data
+Generalmente, i **Big Data** vengono generati su più **server**, solitamente ospitati all’interno dei **Data Center**. Per la _sicurezza, accessibilità e ridondanza_, i dati vengono solitamente distribuiti e/o replicati su molteplici server in molti _Data Center_ tutti diversi tra loro, adottando il **Cluster Computing**. Un **Cluster di calcolo (o di computer)** è un insieme di computer indipendenti (chiamati “nodi”) connessi tramite una rete che lavorano insieme, attraverso **macchine omogenee e vicine tra loro**, per apparire come unico sistema centralizzato.\
+![Grid Computing vs Grid Computing](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/cluster-vs-grid-computing.png)
+
+Il **Grid Computing** è un modello di calcolo distribuito che collega **macchine eterogenee (computer e un server) geograficamente distanti tra loro**, facendoli funzionare come un unico grande supercomputer virtuale e per condividere risorse inutilizzate.
+
+# Edge Computing
+Architettura o modello di calcolo in cui l’**elaborazione** e l’**archiviazione** dei dati avvengono il più vicino possibile al luogo in cui vengono generati, anziché essere inviati a un **server centralizzato** o al **Cloud**. Il modello sfrutta i **client** o i dispositivi degli utenti finali ai _“margini”_ della rete per eseguire una parte essenziale della pre-elaborazione e dello storage richiesto. Per **pre-elaborazione (o preprocessing)** si intende l’insieme delle operazioni preliminari eseguite su dati grezzi, codice sorgente o immagine (es. **Raw, Bytes**) per pulirli, standardizzarli e adattarli alle fasi successive come l’analisi o, nel caso della programmazione, la compilazione.\
+In particolare, i dati di un **sensore** possono essere pre-elaborati _“più vicino”_ al luogo in cui sono stati raccolti. Le informazioni ottenute da tale analisi pre-elaborata possono essere riportate nei sistemi aziendali per modificare i processi, se necessario.\
+Poiché i dati rilevati dal sensore vengono pre-elaborati dai dispositivi finali all’interno dei sistemi aziendali, la comunicazione tra **server** e **client** è notevolmente più veloce, richiedendo meno **larghezza di banda** rispetto all’invio di dati grezzi al **Cloud**.
+
+# Cloud
+Il **Cloud (o letteralmente “nuvola”)** è una raccolta di **Data Center** o gruppi di **server** connessi. Nel linguaggio tecnologico, è un sistema che permette di archiviare ed elaborare dati o usare programmi tramite **Internet (solitamente tramite un’interfaccia web accessibile via browser)**, sfruttando server remoti anziché la memoria locale del proprio dispositivo (in poche parole, <ins>il computer di un altro</ins>).
+
+# L'Open Source ed il Free Software
+> _“A me e un altro gruppetto non piacque quando all’MIT furono inserite le password in una delle macchine… volli tentare una specie di azione informatica sovversiva… scoprii come decifrare le password e fui in grado di individuare ciò che ogni persona doveva digitare per entrare nel sistema operativo. Allora, inviai messaggi dicendo: ‘Salve! So che hai scelto la password Pippo, cosa ne dici di fare come me e digitare solo ENTER come password, è molto più breve e facile da scrivere…’. Implicitamente con questo messaggio dicevo loro che la sicurezza era solo una buffonata!”_ ⁓ **Richard Stallman**
+L’**Open Source** è un software il cui codice sorgente è pubblico o accessibile a chiunque in modo completamente gratuito. I termini **Free Software (software libero) e Open Source (sorgente libera)** indicano quasi sempre lo stesso identico programma o codice, ma entrambi si basano su due concetti filosofici e punti di vista differenti.
+- **Free Software**: si concentra più sugli aspetti _etici, morali e sociali_. Sottolinea il diritto dell’utente di controllare il software, studiarlo, modificarlo e condividerlo. Nasce negli anni ottanta grazie a _Richard Stallman_ e alla **Free Software Foundation (FSF)**. Il **Copyleft** è la tecnica legale generica per rendere un programma libero ed imporre che tutte le modifiche e versioni estese del programma siano anch’esse **software libero**.
+- **Open Source**: si concentra su aspetti tecnici e pragmatici. Pone l’enfasi sulla metodologia di sviluppo aperta, ovvero sul fatto che il codice sorgente sia accessibile a tutti per collaborare, migliorarlo e distribuirlo. Nasce alla fine degli anni novanta con l’**Open Source Initiative (OSI)**.
