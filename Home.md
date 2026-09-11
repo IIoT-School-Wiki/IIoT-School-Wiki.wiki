@@ -9,7 +9,7 @@ Mentre l’**IIoT** è specificatamente rivolto al settore industriale, l’**Io
 Un **sensore** è un dispositivo che rileva cambiamenti o proprietà fisiche, chimiche o biologiche nell’ambiente circostante e li converte in un segnale comprensibile, di solito di tipo elettrico. Alcuni esempi di sensori smart connessi sono: campanelli, porte da garage, termostati, dispositivi indossabili, semafori, parcheggi e molti altri.\
 Un **sensore** deve essere collegato a una rete in modo che i dati raccolti possano essere archiviati e condivisi. Ciò richiede una connessione **Ethernet cablata** o una connessione **Wireless** a un _controller_. Sebbene sia possibile impiegare l’**Ethernet** o il **Wireless**, sono più praticabili alternative a basso consumo come **Bluetooth LE, Zigbee o LoRa**.\
 I **controller** sono i componenti responsabili della raccolta dei dati dai sensori e devono garantire la connettività di rete o di Internet. Essi possono avere la possibilità di prendere decisioni immediate oppure inviare dati a un computer più potente per le analisi. Tale computer può trovarsi nella stessa **LAN** del **controller** o può essere accessibile soltanto tramite connessione Internet.\
-I **sensori** spesso lavorano insieme ad un altro dispositivo chiamato **attuatore**. Gli attuatori prendono in input un segnale elettrico e lo trasformano in una azione fisica.\
+I **sensori** spesso lavorano insieme ad un altro dispositivo chiamato **attuatore**. Gli attuatori prendono in input un segnale elettrico e lo trasformano in una azione fisica.
 
 # Big Data
 > _“I Big Data rappresentano una raccolta di dati così estesa in termini di volume, velocità e varietà da richiedere tecnologie e metodi analitici specifici per l’estrazione di valore”_ ⁓ **Dan Ariely**
