@@ -11,3 +11,11 @@ Un **sensore** deve essere collegato a una rete in modo che i dati raccolti poss
 I **controller** sono i componenti responsabili della raccolta dei dati dai sensori e devono garantire la connettività di rete o di Internet. Essi possono avere la possibilità di prendere decisioni immediate oppure inviare dati a un computer più potente per le analisi. Tale computer può trovarsi nella stessa **LAN** del **controller** o può essere accessibile soltanto tramite connessione Internet.\
 I **sensori** spesso lavorano insieme ad un altro dispositivo chiamato **attuatore**. Gli attuatori prendono in input un segnale elettrico e lo trasformano in una azione fisica.\
 
+# Big Data
+> _“I Big Data rappresentano una raccolta di dati così estesa in termini di volume, velocità e varietà da richiedere tecnologie e metodi analitici specifici per l’estrazione di valore”_ ⁓ **Dan Ariely**
+La definizione riportata in alto consente di mettere in luce le quattro componenti fondamentali del concetto di Big Data, ovvero:
+- **Informazione**: In quanto per Big Data si intende un numero (inesatto) che indica una notevole quantità di dati, organizzati allo scopo di estrarne il contenuto informativo;
+- **Tecnologia**: data l’esigenza di dotarsi di strumenti tecnologici specifici per l’utilizzo di questi dati;
+- **Metodi**: visto il bisogno di usare metodologie analitiche particolari, spesso non tradizionali, per la loro analisi;
+- **Impatto**: i Big Data impattano, attraverso prodotti e servizi, sulla vita dell’essere umano e sul suo modo di lavorare, creando (o proponendosi di creare) del valore.\
+![Modello ITMI](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/modello-itmi.jpg)
