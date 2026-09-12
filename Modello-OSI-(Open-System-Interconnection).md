@@ -23,13 +23,13 @@ Ad esempio, una stringa che viene codificata in _**ASCII**_ viene convertita in 
 
 ## Compressione dei dati
 Prima di trasmettere il dato, il livello di presentazione riduce il _**numero di bits**_ che vengono usati per rappresentare il dato nella forma originale effettuando quindi l'operazione di compressione del dato.\
-Esempi di **algoritmi di compressione**: **DEFLATE** e **BZIP2** vengono adoperati per ridurre il consumo di banda della rete e migliorare la velocità di trasferimento dati poiché _“riducono”_ la dimensione del file.\
+Esempi di **algoritmi di compressione**: **DEFLATE** e **BZIP2** vengono adoperati per ridurre il consumo di banda della rete e migliorare la velocità di trasferimento dati poiché _“riducono”_ la dimensione del file.
 
-La **compressione del dato** può essere:\
+La **compressione del dato** può essere:
 1. _**Lossy**_: detta anche _**compressione dati con perdita**_ indica una classe di algoritmi di compressione dei dati che porta alla perdita di parte dell’informazione originale durante la fase di _**compressione o decompressione**_ dei dati che lo rappresentano.\
-Utilizzata nello _**streaming dei media, telefonia**_;\
+Utilizzata nello _**streaming dei media, telefonia**_;
 
 2. _**Lossless**_: detta anche **compressione dati senza perdita** indica una classe di algoritmi che **<ins>non</ins>** porta alla perdita di alcuna parte dell’informazione originale durante la fase di _**compressione o decompressione**_ dei dati stessi.\
 Applicabile e conveniente per le immagini che contengono ampie aree di colori puri come **PNG, GIF, MNG e TIFF, testi o programmi**.\
-(esempi: **Zip, Gzip, Bzip2, Rar, 7z**)
+(esempi: **Zip, Gzip, Bzip2, Rar, 7z**).
 
