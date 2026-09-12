@@ -44,5 +44,19 @@ Il **Cloud (o letteralmente “nuvola”)** è una raccolta di **Data Center** o
 > _“A me e un altro gruppetto non piacque quando all’MIT furono inserite le password in una delle macchine… volli tentare una specie di azione informatica sovversiva… scoprii come decifrare le password e fui in grado di individuare ciò che ogni persona doveva digitare per entrare nel sistema operativo. Allora, inviai messaggi dicendo: ‘Salve! So che hai scelto la password Pippo, cosa ne dici di fare come me e digitare solo ENTER come password, è molto più breve e facile da scrivere…’. Implicitamente con questo messaggio dicevo loro che la sicurezza era solo una buffonata!”_ ⁓ **Richard Stallman**
 
 L’**Open Source** è un software il cui codice sorgente è pubblico o accessibile a chiunque in modo completamente gratuito. I termini **Free Software (software libero) e Open Source (sorgente libera)** indicano quasi sempre lo stesso identico programma o codice, ma entrambi si basano su due concetti filosofici e punti di vista differenti.
-- **Free Software**: si concentra più sugli aspetti _etici, morali e sociali_. Sottolinea il diritto dell’utente di controllare il software, studiarlo, modificarlo e condividerlo. Nasce negli anni ottanta grazie a _Richard Stallman_ e alla **Free Software Foundation (FSF)**. Il **Copyleft** è la tecnica legale generica per rendere un programma libero ed imporre che tutte le modifiche e versioni estese del programma siano anch’esse **software libero**.
+- **Free Software**: si concentra più sugli aspetti _etici, morali e sociali_. Sottolinea il diritto dell’utente di controllare il software, studiarlo, modificarlo e condividerlo. Nasce negli anni ottanta grazie a _Richard Stallman_ e alla **Free Software Foundation (FSF)**. Il **Copyleft** è la tecnica legale generica per rendere un programma libero ed imporre che tutte le modifiche e versioni estese del programma siano anch’esse **software libero**.\
+![Copyleft](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/copyleft.webp)
+
+L’idea **Copyleft (o permesso d’autore)** è quello del _“Copyright al contrario”_ consentendo la libera distribuzione di una moltitudine tipologie di opere che spaziano dal software fino alle opere letterarie, dai video alle opere musicali, dalle banche dati alle fotografie;
 - **Open Source**: si concentra su aspetti tecnici e pragmatici. Pone l’enfasi sulla metodologia di sviluppo aperta, ovvero sul fatto che il codice sorgente sia accessibile a tutti per collaborare, migliorarlo e distribuirlo. Nasce alla fine degli anni novanta con l’**Open Source Initiative (OSI)**.
+
+# Cloud Computing and Software Freedom
+Il movimento **Free Software** vede il **Cloud Computing** tradizionale con una profonda _preoccupazione etica_, considerando i server proprietari remoti come una minaccia alla libertà dell’utente.\
+Pionieri come **Richard Stallman** hanno sostenuto che qualcuno usando il web server di qualcun’altro possa lasciare gli utenti completamente indifesi e privati del controllo sui propri dati.\
+Infatti, maggior parte dei fornitori **Cloud** usano e modificano il proprio software internamente, ma poiché non distribuiscono i file binari agli utenti, aggirano le clausole di distribuzione **Copyleft** come la **GNU GPL (GNU Public License)**, il che significa che le modifiche raramente vengono restituite alla comunità.\
+Per questo la **GNU Affero General Public License** o **GNU AGPL** è una licenza di software libero e **Copyleft** pensata per risolvere questa falla **ASP loophole**.\
+![AGPL](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/AGPL.webp)
+
+La **GNU AGPL** è simile alla **GNU GPL versione 3**, eccetto per il fatto che ha una sezione aggiuntiva _(nr. 13)_ per quanto riguarda la rete di calcolatori. Questa sezione richiede che il codice sorgente, se modificato, sia reso disponibile a chiunque utilizzi il prodotto sulla rete.
+Infine, il codice sarà solo quello coperto da **AGPL**, ma anche tutti i moduli e librerie da esso utilizzate, escluse quelle di sistema. Come quasi tutte le _licenze_, la **AGPL** proibisce la rimozione della stessa licenza.
+
