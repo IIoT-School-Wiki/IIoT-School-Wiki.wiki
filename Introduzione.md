@@ -1,6 +1,3 @@
-# Benvenuti alla IIoT-School-Wiki!
-La guida completa per studenti all'IIoT/IoT, attraverso semplici progetti.
-
 # Introduzione: i concetti fondamentali
 L’**Industrial IoT (IIoT)** rappresenta _l’applicazione delle tecnologie IoT_ nei contesti industriali, abilitando il monitoraggio e l’ottimizzazione di processi produttivi, asset e infrastrutture.\
 L’**Internet of Things (IoT)** consiste nella connessione a **Internet** di milioni di sensori e dispositivi intelligenti, i quali raccolgono e condividono dati destinati all’analisi di aziende e organizzazioni (aziende, città, governi, ospedali e individui).\
