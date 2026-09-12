@@ -68,7 +68,7 @@ _**“GNU’s Not Unix!”**_ è un _acronimo ricorsivo_ e sta ad indicare che l
 Prima degli anni ’80 esisteva una pratica molto diffusa di diffondere e condividere codice in modi molto simili al software libero moderno dove i partecipanti (spesso chiamati anche _“contributors”_) sono liberi di condividere copie del software.\
 **Richard Stallman** faceva parte di un gruppo di sviluppatori ai laboratori dell’Intelligenza Artificiale del **MIT (MIT Artificial Intelligence Laboratory)** che lavorava all’**Incompatible Timesharing System**, un sistema operativo sviluppato a tutti gli effetti come un odierno software libero.\
 Secondo **Stallman** ciò che lo ha spinto a sviluppare il Progetto **GNU** era stata una esperienza precedente con _Xerox_ che si rifiutava di fornire di fornire l’accesso al codice sorgente di una stampante laser al laboratorio **MIT**. Con la consapevolezza che la pratica di diffondere software in modo gratuito alla community stava per giungere al termine e con la sempre crescente prevalenza del software proprietario, **Richard Stallman** si rifiutò di adattarsi al software proprietario e quindi decise di iniziare lo sviluppo di un nuovo _sistema operativo libero_ **(GNU)** e di riportare alla luce la condivisione del software con la community.\
-![GNU](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/GNU.webp(
+![GNU](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/GNU.webp)
 
 # Linux
 Linux è una vera propria grande famiglia di sistemi operativi liberi ed open source simil-Unix basata sul kernel Linux, la cui prima pubblicazione risale al 17 Settembre 1991 da Linus Torvalds.\
