@@ -57,3 +57,23 @@ Per questo la **GNU Affero General Public License** o **GNU AGPL** è una licenz
 La **GNU AGPL** è simile alla **GNU GPL versione 3**, eccetto per il fatto che ha una sezione aggiuntiva _(nr. 13)_ per quanto riguarda la rete di calcolatori. Questa sezione richiede che il codice sorgente, se modificato, sia reso disponibile a chiunque utilizzi il prodotto sulla rete.
 Infine, il codice sarà solo quello coperto da **AGPL**, ma anche tutti i moduli e librerie da esso utilizzate, escluse quelle di sistema. Come quasi tutte le _licenze_, la **AGPL** proibisce la rimozione della stessa licenza.
 
+# Unix
+Unix è uno storico _sistema operativo_ **multiutente e multitasking**, originariamente sviluppato in linguaggio di programmazione **C** alla fine degli anni ’60 dai laboratori _Bell di AT&T_ da **Ken Thompson e Dennis Ritchie**. **Unix** è nato come la evoluzione del sistema **Multics (Multiplexed Information and Computing Service)**, uno dei primi sistemi operativi a _condivisione di tempo_.
+
+# GNU ("GNU's Not Unix!")
+**GNU** è una ampia collezione di software libero che può essere sfruttato come _sistema operativo_ o come parti per altri _sistemi operativi_.\
+_**“GNU’s Not Unix!”**_ è un _acronimo ricorsivo_ e sta ad indicare che la progettazione di **GNU** è _simil-Unix_, ma differisce da **Unix** essendo software libero e privo di codice **Unix**.\
+![GNU Debian](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/GNU_Debian.png)
+
+Prima degli anni ’80 esisteva una pratica molto diffusa di diffondere e condividere codice in modi molto simili al software libero moderno dove i partecipanti (spesso chiamati anche _“contributors”_) sono liberi di condividere copie del software.\
+**Richard Stallman** faceva parte di un gruppo di sviluppatori ai laboratori dell’Intelligenza Artificiale del **MIT (MIT Artificial Intelligence Laboratory)** che lavorava all’**Incompatible Timesharing System**, un sistema operativo sviluppato a tutti gli effetti come un odierno software libero.\
+Secondo **Stallman** ciò che lo ha spinto a sviluppare il Progetto **GNU** era stata una esperienza precedente con _Xerox_ che si rifiutava di fornire di fornire l’accesso al codice sorgente di una stampante laser al laboratorio **MIT**. Con la consapevolezza che la pratica di diffondere software in modo gratuito alla community stava per giungere al termine e con la sempre crescente prevalenza del software proprietario, **Richard Stallman** si rifiutò di adattarsi al software proprietario e quindi decise di iniziare lo sviluppo di un nuovo _sistema operativo libero_ **(GNU)** e di riportare alla luce la condivisione del software con la community.\
+![GNU](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/GNU.webp(
+
+# Linux
+Linux è una vera propria grande famiglia di sistemi operativi liberi ed open source simil-Unix basata sul kernel Linux, la cui prima pubblicazione risale al 17 Settembre 1991 da Linus Torvalds.\
+Molti membri di questa grande famiglia sono tipicamente forniti come distribuzioni (o distro), i quali includono software di sistema e librerie sviluppate da terze parti come GNU, Red Hat e X.Org, per poter creare molteplici sistemi operativi.\
+Tuttavia, non tutti i sistemi operativi basati su Linux sono considerati distro, Android ne è un esempio. \
+Inizialmente, Linux fu progettato come clone di Unix e distribuito sotto la licenza GPL Copyleft.\
+![Tux, la mascotte di Linux](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/gfx/imgs/Tux.webp)
+
