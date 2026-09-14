@@ -3,6 +3,7 @@ Recipiente d'acqua intelligente
 
 ## Materiale utilizzato
 - Arduino UNO R2 WiFi;
+- 18x Jumper Maschi;
 - Breadboard;
 - Cavo seriale (Type-B maschio, Type-A maschio);
 - Sensori Arduino:
