@@ -1,4 +1,4 @@
-## Smart Tank (WIP)
+# Smart Tank (WIP)
 Recipiente d'acqua intelligente
 
 ## Materiale utilizzato
