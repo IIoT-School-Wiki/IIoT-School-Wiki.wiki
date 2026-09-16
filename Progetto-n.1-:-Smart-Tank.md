@@ -336,3 +336,43 @@ Dopo l'accensione il **sensore** invierà il primo payload al gateway segnalando
 <img width="1440" height="150" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home9.png"/> <br>
 Richiudere il pannello frontale assicurandosi che le viti siano serrate a fondo correttamente.
 
+## 4. Configurazione Docker
+L'**Application Server** è stato creato servendosi di un laptop con una installazione del sistema operativo **Debian 13 Trixe GNU/Linux**, in modo tale da centralizzare l'infrastruttura su un totale di _tre_ **container Docker virtuali**. \
+Per installare **Docker** ed il relativo plugin **docker compose** è possibile seguire i seguenti passaggi:
+1. Impostare la repository **apt** di Docker:
+```bash
+# Add Docker's official GPG key:
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to Apt sources:
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+```
+2. Installare i pacchetti Docker:
+```bash
+$ sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+3. Verificare lo stato del servizio Docker:
+```bash
+$ sudo systemctl status docker
+```
+**Se non è attivo:**
+```bash
+$ sudo systemctl enable docker
+```
+4. Testare il funzionamento attraverso l'immagine _hello-world_:
+```bash
+$ sudo docker run hello-world
+```
