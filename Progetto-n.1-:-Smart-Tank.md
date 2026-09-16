@@ -333,6 +333,6 @@ Sollevare delicatamente il pannello frontale e premere il tasto di accensione su
 **NOTA**: _<ins>per il ripristino ai dati fabbrica, tenere premuto il tasto di accensione per 10 secondi fin quando il LED verde sotto la batteria non lampeggia ripetutamente</ins>_
 <img width="660" height="350" alt="Sensore" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Sensore1.jpg"/> <br>
 Dopo l'accensione il **sensore** invierà il primo payload al gateway segnalando la corretta attivazione: <br>
-<img width="1280" height="150" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home9.png"/> <br>
+<img width="1440" height="150" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home9.png"/> <br>
 Richiudere il pannello frontale assicurandosi che le viti siano serrate a fondo correttamente.
 
