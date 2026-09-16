@@ -429,3 +429,4 @@ services:
     depends_on:
       - influxdb
 ```
+Una volta terminata la creazione e modifica del file, uscire dall'editor salvando le modifiche premendo la combinazione di tasti **CTRL + X**, poi il tasto **Y** e poi **INVIO**.\
