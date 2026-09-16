@@ -1,5 +1,5 @@
-# Smart Tank (WIP)
-Recipiente d'acqua intelligente
+# Smart Tank
+Lo scopo di questo progetto è quello di sfruttare un sensore ad ultrasuoni per misurare il quantitativo di un liquido (in questo caso, acqua) all'interno di un contenitore.
 
 ## Materiale utilizzato
 - Arduino UNO R2 WiFi;
@@ -19,5 +19,8 @@ Recipiente d'acqua intelligente
 - Milesight Gateway LoRaWAN UG65;
 - Sensori LoRa:
   * Sensore Ultrasuoni Milesight EM310-UDL.
- 
+
+## Software utilizzati
+
+
 ## 1. Configurazione Arduino
