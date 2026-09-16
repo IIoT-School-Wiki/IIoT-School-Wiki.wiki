@@ -20,7 +20,319 @@ Lo scopo di questo progetto è quello di sfruttare un sensore ad ultrasuoni per 
 - Sensori LoRa:
   * Sensore Ultrasuoni Milesight EM310-UDL.
 
-## Software utilizzati
+## Specifiche Hardware
+- **Laptop HP TPN-C125**
+    - **OS**: Debian 13 Trixie
+    - **CPU**: Intel Core i7-7500U
+    - **Memory**: 16 GB RAM
+    - **Storage**: HDD 1 TB
+- **Raspberry Pi 2 Model B**
+    - **OS**: Raspbian
+    - **CPU**: 900MHz Arm Cortex-A7 quad-core processor (revision 1.1), 900MHz Arm Cortex-A53 quad-core 64-bit processor (revisions 1.2 and 1.3)
+    - **Memory**: 1GB RAM
+    - **Ethernet**: 100 Base
+    - **USB**: 4 USB ports
+    - **GPIO**: 40 GPIO pins
+    - **HDMI**: Full HDMI port
+    - **Audio**: Combined 3.5mm audio jack and composite video
+    - **Camera**: Camera interface (CSI)
+    - **Display**: Display interface (DSI)
+    - **Micro SD**: Micro SD card slot
+    - **Graphics**: VideoCore IV 3D graphics core
+- Milesight LoRaWAN Gateway
+    - **Model**: UG65-L04EU-868M-EA
+    - **Region**: EU868
+    - **Firmware Version**: 60.0.0.45
+    - **Hardware Version**: V1.3
+    - **CPU**: Quad-core 1.5 GHz, 64-bit ARM Cortex-A53
+    - **Memory**: 512 MB DDR4 RAM
+    - **Flash**: 8 GB eMMC
 
+## Software e Hardware utilizzati
+- **Network Software**: Network Server integrato nel gateway Milesight (mod. UG65 ver. 60.0.0.45)
+- **Broker MQTT**: Raspberry Pi 2 Model B
+- **Application**: Laptop HP TPN-C125 con sistema Docker, in esecuzione i container:
+    - _Node-RED_
+    - _InfluxDB_
+    - _Grafana_
+
+## Schema della rete LoRaWAN
+![Rete LoRaWAN](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Schema-rete.jpg)
 
 ## 1. Configurazione Arduino
+![Circuito Arduino](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Circuito-Arduino.jpg)
+Il circuito Arduino è stato realizzato anche nella rispettiva versione **Tinkercad**.
+![Circuito Tinkercad](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Tinkercad.png) \
+Caricare attraverso **Arduino IDE** il [codice](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/smart-tank.ino):
+```cpp
+/*
+Angelo De Florio
+IIoT School Wiki
+
+==== smart-tank.ino ====
+Programma principale dell'Arduino UNO R2 WiFi.
+Il prototipo Arduino monta un totale di 5 componenti su di una Breadboard:
+- LED RGB (KY-016):
+  Indicherà lo stato del recipiente in base al livello dell'acqua
+  (es. LEVEL:50, LEVEL:25, LEVEL:100);
+- Ricevitore IR (KY-005):
+  Se riceve un impulso IR mostrerà la temperatura che rileverà il sensore
+  della temperatura montato su Arduino. Se la temperatura è < di 30 allora
+  il LED sarà BLU altrimenti ROSSO;
+- Bottone (KY-004):
+  Se premuto mostrerà la temperatura che rileverà il sensore
+  della temperatura montato su Arduino;
+- Sensore della temperatura (KY-001):
+  Rileva la temperatura in base alla posizione della scheda Arduino.
+- Buzzer Passivo (KY-006):
+  Componente privo di generatore interno che necessita un'onda quadra
+  per emettere una frequenza. Impiegato nel segnalare il livello dell'acqua
+  nel recipiente.
+*/
+
+// Librerie
+#include <DallasTemperature.h>
+#include <OneWire.h>
+#include <IRremote.hpp>
+
+// Costanti componenti
+// Buzzer
+const int BUZZER_PIN = 8;
+// RGB
+const int RED_LED    = 9;
+const int GREEN_LED  = 10;
+const int BLUE_LED   = 11;
+// Temp sensor
+const byte TEMP_PIN = 2;
+OneWire oneWire(TEMP_PIN);
+DallasTemperature sensors(&oneWire);
+// Button
+const int BUTTON_PIN = 13;
+// IR
+const int IR_RECEIVE_PIN = 7;
+
+/*
+setup()
+Funzione che esegure una sola volta del codice.
+In questo caso inizializza i componenti ed esegue un test
+dei LED e del Buzzer per segnalare l'accensione.
+*/
+void setup() {
+  // put your setup code here, to run once:
+
+  // Inizializzazione Seriale e componenti
+  Serial.begin(9600);
+  sensors.begin();
+  pinMode(BUZZER_PIN , OUTPUT);
+  pinMode(RED_LED    , OUTPUT);
+  pinMode(GREEN_LED  , OUTPUT);
+  pinMode(BLUE_LED   , OUTPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  IrReceiver.begin(IR_RECEIVE_PIN, ENABLE_LED_FEEDBACK);
+
+  // Startup Test
+  digitalWrite(RED_LED   , HIGH);
+  digitalWrite(GREEN_LED , LOW);
+  digitalWrite(BLUE_LED  , LOW);
+  tone(BUZZER_PIN, 500);
+  delay(200);
+  digitalWrite(RED_LED   , LOW);
+  digitalWrite(GREEN_LED , HIGH);
+  digitalWrite(BLUE_LED  , LOW);
+  tone(BUZZER_PIN, 1000);
+  delay(200);
+  digitalWrite(RED_LED   , LOW);
+  digitalWrite(GREEN_LED , LOW);
+  digitalWrite(BLUE_LED  , HIGH);
+  tone(BUZZER_PIN, 1500);
+  delay(200);
+  digitalWrite(RED_LED   , LOW);
+  digitalWrite(GREEN_LED , LOW);
+  digitalWrite(BLUE_LED  , LOW);
+  noTone(BUZZER_PIN);
+
+  delay(500);
+}
+
+/*
+checkTemp()
+Funzione che rileva la temperatura dal sensore e
+abilita il LED RGB di BLU o ROSSO in base al
+valore rilevato
+*/
+void checkTemp() {
+  sensors.requestTemperatures();
+  float temp = sensors.getTempCByIndex(0);
+  // Test temperatura
+  if (temp < 30) {
+    digitalWrite(RED_LED   , LOW);
+    digitalWrite(GREEN_LED , LOW);
+    digitalWrite(BLUE_LED  , HIGH);
+
+    tone(BUZZER_PIN, 1000);
+    delay(250);
+    noTone(BUZZER_PIN);
+    delay(150);
+    tone(BUZZER_PIN, 1000);
+    delay(250);
+    noTone(BUZZER_PIN);
+
+    digitalWrite(RED_LED   , LOW);
+    digitalWrite(GREEN_LED , LOW);
+    digitalWrite(BLUE_LED  , LOW);
+  } else {
+    digitalWrite(RED_LED   , HIGH);
+    digitalWrite(GREEN_LED , LOW);
+    digitalWrite(BLUE_LED  , LOW);
+
+    tone(BUZZER_PIN, 500);
+    delay(250);
+    noTone(BUZZER_PIN);
+    delay(150);
+    tone(BUZZER_PIN, 500);
+    delay(250);
+    noTone(BUZZER_PIN);
+
+    digitalWrite(RED_LED   , LOW);
+    digitalWrite(GREEN_LED , LOW);
+    digitalWrite(BLUE_LED  , LOW);
+  }
+  Serial.println(sensors.getDeviceCount());
+  Serial.println(temp);
+}
+
+/*
+loop()
+Funzione che ripete continuamente una serie di istruzioni.
+Rimane sempre in ascolto per eventuali input provenienti dal
+sensore IR, bottone o dalla porta seriale
+*/
+void loop() {
+  // put your main code here, to run repeatedly:
+
+  // Leggi lo stato del bottone
+  int buttonState = digitalRead(BUTTON_PIN);
+  // Se è stato premuto...
+  if (buttonState == LOW) {
+    checkTemp(); // controllo la temperatura rilevata
+  }
+
+  // Se il ricevitore decodifica...
+  if (IrReceiver.decode()) {
+    /*
+    Restituisce le informazioni sull'impulso ricevuto:
+    - protocollo (String);
+    - indirizzo  (esadecimale);
+    - codice     (esadecimale).
+    */
+    Serial.print("Protocollo: ");
+    Serial.println(getProtocolString(IrReceiver.decodedIRData.protocol));
+    Serial.print("Indirizzo: 0x");
+    Serial.println(IrReceiver.decodedIRData.address, HEX);
+    Serial.print("Comando: 0x");
+    Serial.println(IrReceiver.decodedIRData.command, HEX);
+    Serial.print("Codice completo: 0x");
+    Serial.println(IrReceiver.decodedIRData.decodedRawData, HEX);
+    Serial.println();
+    // Controllo da sistemare in base al telecomando
+    if (IrReceiver.decodedIRData.decodedRawData == 0xC) {
+      checkTemp();
+    }
+    IrReceiver.resume();
+  }
+
+  /*
+  Ricezione della stringa dal server Node-RED:
+  il server Node-RED riceve i dati formattati in JSON dal Gateway
+  e in base al campo "distance" del sensore ultrasuoni invia una
+  stringa LEVEL (contentente la percentuale) che l'Arduino
+  interpreterà come livello dell'acqua.
+  */
+  String input;
+  int level;
+  if (Serial.available()) {
+    // Leggo l'input fino all'andata a capo
+    input = Serial.readStringUntil('\n');
+    input.trim();
+
+    if (input.startsWith("LEVEL:")) {
+      // Prendo solo le cifre
+      level = input.substring(6).toInt();
+
+      // Livello normale: compreso tra 10 e 90
+      if (level > 10 && level < 90) {
+        digitalWrite(RED_LED, LOW);
+        digitalWrite(GREEN_LED, HIGH);
+        digitalWrite(BLUE_LED, LOW);
+
+        tone(BUZZER_PIN, 150);
+        delay(250);
+        noTone(BUZZER_PIN);
+        delay(150);
+        tone(BUZZER_PIN, 250);
+        delay(250);
+        noTone(BUZZER_PIN);
+      }
+        
+      // Trabocco: livello maggiore o uguale a 100
+      else if (input >= 100) {
+        digitalWrite(RED_LED, LOW);
+        digitalWrite(GREEN_LED, LOW);
+        digitalWrite(BLUE_LED, HIGH);
+        tone(BUZZER_PIN, 1500);
+        delay(1000);
+        noTone(BUZZER_PIN);
+      }
+        
+      // Insufficiente: livello minore di 10
+      else {
+        digitalWrite(RED_LED, HIGH);
+        digitalWrite(GREEN_LED, LOW);
+        digitalWrite(BLUE_LED, LOW);
+        tone(BUZZER_PIN, 500);
+        delay(1000);
+        noTone(BUZZER_PIN);
+      }
+    }
+  }
+}
+```
+
+## 2. Configurazione Gateway
+### Network Server
+Per garantire l'inoltro dei pacchetti al **broker MQTT* e la decodifica del **dati Raw, grezzi (i payload)**, è necessario configurare il **Network Server** integrato nel gateway, creando una applicazione all'interno del **Network Server** e aggiungendo il **dispositivo LoRaWAN (sensore)**:
+Recarsi nel pannello laterale _Network Server_, come mostrato in figura: <br>
+<img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home.png"/> <br>
+Cliccare sulla scheda _Applications_: <br>
+<img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home1.png"/> <br>
+
+### Application
+Aggiungere una applicazione: <br>
+<img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home2.png"/> <br>
+Riempire i campi con i seguenti parametri di configurazione: <br>
+<img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home3.png"/> <br>
+Infine, aggiungere un **broker MQTT** sotto _Data Transmission_: <br>
+<img width="560" height="560" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home4.png"/> <br>
+Per il sensore **EM310-UDL-868M** è necessario inserire i seguenti campi per il **Topic**: <br>
+<img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home5.png"/> <br>
+<br>
+Per aggiungere il sensore spostarsi sulla scheda _Device_:<br>
+<img width="990" height="250" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home6.png"/> <br>
+Aggiungere il dispositivo:<br>
+<img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home7.png"/> <br>
+Inserire i seguenti parametri di configurazione:<br>
+**NOTA**: selezionare l'applicazione appena creata ed il **codec del rispettivo modello** \
+<img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home8.png"/> <br>
+
+## 3. Configurazione sensore
+Generalmente i **sensori LoRaWAN** sono dotati di un **tag NFC** e, solo su alcuni modelli, anche una porta **USB-C** per la configurazione iniziale, spegnere/accendere il dispositivo o visualizzare le relative informazioni. \
+È possibile aggiungere direttamente il dispositivo al gateway accendendo il sensore dal tasto fisico sulla scheda interna: \
+Rimuovere le viti dal pannello frontale dove sono prensenti i sensori: <br>
+<img width="660" height="350" alt="Sensore" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Sensore.jpg"/> <br>
+Sollevare delicatamente il pannello frontale e premere il tasto di accensione sulla sinistra: <br>
+**NOTA**: _<ins>per il ripristino ai dati fabbrica, tenere premuto il tasto di accensione per 10 secondi fin quando il LED verde sotto la batteria non lampeggia ripetutamente</ins>_
+<img width="660" height="350" alt="Sensore" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Sensore1.jpg"/> <br>
+Dopo l'accensione il **sensore** invierà il primo payload al gateway segnalando la corretta attivazione: <br>
+<img width="1280" height="150" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home9.png"/> <br>
+Richiudere il pannello frontale assicurandosi che le viti siano serrate a fondo correttamente.
+
