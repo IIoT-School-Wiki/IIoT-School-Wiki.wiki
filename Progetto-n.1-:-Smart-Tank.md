@@ -376,3 +376,56 @@ $ sudo systemctl enable docker
 ```bash
 $ sudo docker run hello-world
 ```
+Aprire il terminale sulla macchina Linux e creare il file [docker-compose.yml](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/docker/smart-tank/docker-compose.yml) con il comando **nano**, l'editor di testo CLI di Linux più diffuso, quindi eseguire:
+```bash
+nano docker-compose.yml
+```
+Il file **yaml** è strutturato come segue:
+```yaml
+services:
+#  mosquitto:
+#    image: eclipse-mosquitto:latest
+#    container_name: mqtt_broker-mosquitto
+#    restart: always
+#    ports:
+#      - "1883:1883"
+#      - "9001:9001"
+#    volumes:
+#      - ./mosquitto/config:/mosquitto/config
+#      - ./mosquitto/data:/mosquitto/data
+#      - ./mosquitto/log:/mosquitto/log
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: node-red
+    restart: always
+    privileged: true
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./node-red-data:/data
+    devices:
+      - "/dev/ttyACM0:/dev/ttyACM0" # Arduino
+    depends_on:
+      - influxdb
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: influxdb
+    restart: always
+    ports:
+      - "8086:8086"
+    volumes:
+      - ./influxdb-data:/var/lib/influxdb2
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana-data:/var/lib/grafana
+    depends_on:
+      - influxdb
+```
