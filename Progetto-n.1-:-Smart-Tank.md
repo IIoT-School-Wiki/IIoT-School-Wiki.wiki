@@ -429,4 +429,9 @@ services:
     depends_on:
       - influxdb
 ```
-Una volta terminata la creazione e modifica del file, uscire dall'editor salvando le modifiche premendo la combinazione di tasti **CTRL + X**, poi il tasto **Y** e poi **INVIO**.\
+Una volta terminata la creazione e modifica del file, uscire dall'editor salvando le modifiche premendo la combinazione di tasti **CTRL + X**, poi il tasto **Y** e infine **INVIO**.\
+Per avviare i container:
+```bash
+$ sudo docker compose up -d
+```
+**NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download delle immagini.</ins>_
