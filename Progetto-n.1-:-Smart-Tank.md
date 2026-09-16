@@ -329,7 +329,7 @@ Generalmente i **sensori LoRaWAN** sono dotati di un **tag NFC** e, solo su alcu
 È possibile aggiungere direttamente il dispositivo al gateway accendendo il sensore dal tasto fisico sulla scheda interna: \
 Rimuovere le viti dal pannello frontale dove sono prensenti i sensori: <br>
 <img width="660" height="350" alt="Sensore" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Sensore.jpg"/> <br>
-Sollevare delicatamente il pannello frontale e premere il tasto di accensione sulla sinistra: <br>
+Sollevare delicatamente il pannello frontale e tenere premuto il tasto di accensione sulla sinistra per 3 secondi fin quando il LED verde sotto la batteria non si illumina: <br>
 **NOTA**: _<ins>per il ripristino ai dati fabbrica, tenere premuto il tasto di accensione per 10 secondi fin quando il LED verde sotto la batteria non lampeggia ripetutamente</ins>_
 <img width="660" height="350" alt="Sensore" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Sensore1.jpg"/> <br>
 Dopo l'accensione il **sensore** invierà il primo payload al gateway segnalando la corretta attivazione: <br>
