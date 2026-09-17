@@ -398,10 +398,10 @@ $ sudo docker compose up -d
 ```
 **NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download (pulling) delle immagini.</ins>_
 
-# InfluxDB
+## 5. Configurazione InfluxDB
 Per la configurazione iniziale consultare la sezione [8. InfluxDB](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/8.-InfluxDB#configurazione-iniziale).
 
-# Node-RED
+## 6. Configurazione Node-RED
 ![Flusso Node-RED](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Flow-Node-RED.png)
 Prima di procedere nella spiegazione del flusso e per garantire la ripetibilità, è necessario installare dei nodi specifici.\
 Recarsi dal **menù ad hamburger in alto a sinistra > Manage palette > Install**, cercare ed installare i seguenti nodi:
