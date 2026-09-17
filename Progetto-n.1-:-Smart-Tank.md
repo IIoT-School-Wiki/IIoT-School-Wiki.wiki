@@ -396,4 +396,4 @@ Per avviare i container:
 ```bash
 $ sudo docker compose up -d
 ```
-**NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download delle immagini.</ins>_
+**NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download (pulling) delle immagini.</ins>_
