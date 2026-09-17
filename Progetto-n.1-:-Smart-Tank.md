@@ -410,7 +410,7 @@ Il flusso Node-RED è stato organizzato in _tre_ parti:
 1. **Rilevamento dati dal sensore a ultrasuoni**:
 ![Prima parte](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Rilevamento_dati_sensore_ultrasuoni_Node-RED.png)
     - Il sensore trasmette dei dati grezzi (**Raw**) che il gateway capta, decodifica con un decoder in JavaScript apposito per il modello del sensore ed invia il JSON ottenuto come **messaggio Uplink** al broker MQTT che lo inoltra all'**Application (Node-RED)**;
-    - Il flusso Node-RED sfrutta il nodo _"mqtt in"_ per **sottoscriversi** al **topic** smarttank/uplink e ricevere il messaggio Uplink in JSON **pubblicato** dal sensore a ultrasuoni;
+    - Il flusso Node-RED sfrutta il nodo _"mqtt in"_ per **sottoscriversi** al **topic** smarttank/uplink e ricevere il messaggio Uplink in JSON **pubblicato** dal sensore a ultrasuoni; \
 <img width="485" height="535" alt="image" src="https://github.com/user-attachments/assets/f8b03496-819f-4619-a0f9-a2fb30602acc" /> <br>
 È possibile aggiungere un **broker MQTT** disponibile per tutto il flow utilizzato: <br>
 <img width="636" height="469" alt="image" src="https://github.com/user-attachments/assets/a3473c5b-ea40-4628-965d-f0aca59dfba3" /> <br>
