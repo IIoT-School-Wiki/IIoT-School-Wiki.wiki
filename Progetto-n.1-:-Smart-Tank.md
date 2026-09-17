@@ -399,7 +399,7 @@ $ sudo docker compose up -d
 **NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download (pulling) delle immagini.</ins>_
 
 # InfluxDB
-
+Per la configurazione iniziale consultare la sezione [8. InfluxDB](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/8.-InfluxDB#configurazione-iniziale).
 
 # Node-RED
 ![Flusso Node-RED](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Flow-Node-RED.png)
@@ -408,9 +408,14 @@ Recarsi dal **menù ad hamburger in alto a sinistra > Manage palette > Install**
 ![Nodi da installare](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Node-RED_Nodes_to_install.png) \
 Il flusso Node-RED è stato organizzato in _tre_ parti:
 1. **Rilevamento dati dal sensore a ultrasuoni**:
+![Prima parte](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Rilevamento_dati_sensore_ultrasuoni_Node-RED.png)
     - Il sensore trasmette dei dati grezzi (**Raw**) che il gateway capta, decodifica con un decoder in JavaScript apposito per il modello del sensore ed invia il JSON ottenuto come **messaggio Uplink** al broker MQTT che lo inoltra all'**Application (Node-RED)**;
     - Il flusso Node-RED sfrutta il nodo _"mqtt in"_ per **sottoscriversi** al **topic** smarttank/uplink e ricevere il messaggio Uplink in JSON **pubblicato** dal sensore a ultrasuoni;
+<img width="485" height="535" alt="image" src="https://github.com/user-attachments/assets/f8b03496-819f-4619-a0f9-a2fb30602acc" /> <br>
+È possibile aggiungere un **broker MQTT** disponibile per tutto il flow utilizzato: <br>
+<img width="636" height="469" alt="image" src="https://github.com/user-attachments/assets/a3473c5b-ea40-4628-965d-f0aca59dfba3" /> <br>
     - Successivamente, inoltra il **payload JSON** al nodo _"function"_ che supporta delle funzioni scritte in JavaScript, in questo caso il nodo ha una doppia uscita per il **database InfluxDB** e la trasmissione via seriale alla **scheda Arduino**. La funzione prende il nome di _decoder_ ed il relativo codice è sotto esposto:
+**NOTA**: L'array di oggetti restituito dal nodo contiene le metriche per il nodo **InfluxDB** e la stringa per il nodo **Arduino**.
 ```javascript
 /*
 Angelo De Florio
@@ -510,4 +515,13 @@ if (Number.isFinite(distance) && distance > 0) {
 
 return null;
 ```
-    - L'array di oggetti restituito dal nodo contiene le metriche per il nodo **InfluxDB** e la stringa per nodo **Arduino**.
+<img width="635" height="745" alt="image" src="https://github.com/user-attachments/assets/988f6be2-daf3-44be-bbf5-cbae11140a2c" /> <br>
+<img width="635" height="748" alt="image" src="https://github.com/user-attachments/assets/8730a79b-5027-4ec0-88e3-6c280928a1a2" /> <br>
+Inoltre, sono disponibili due schede _"On start"_ e _"On stop"_ per chi desiderasse effettuare una o più istruzioni all'avvio o alla terminazione del flusso.
+
+2. **Simulazione payload Arduino e InfluxDB**: <br>
+![Seconda parte](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Simulazione_dati_Arduino_Node-RED.png) <br>
+I due nodi _"inject"_ permettono di iniettare delle stringhe via seriale che possono essere interpretate dal programma Arduino per diagnostica e verifica del corretto funzionamento del programma.
+3. **Dashboard Flowfuse**:
+**Flowfuse** è una piattaforma aziendale e industriale ed è un interessante set di nodi progettato per gestire, scalare e proteggere applicazioni basate su Node-RED anche a livello professionale. \
+![Flowfuse](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Dashboard_Flowfuse_Node-RED.png)
