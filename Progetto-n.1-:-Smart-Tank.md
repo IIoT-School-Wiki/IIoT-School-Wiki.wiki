@@ -401,12 +401,12 @@ $ sudo docker compose up -d
 - **Broker MQTT** : http://[IP_LOCALE_DEL_PI2]:1883
 - **Node-RED**    : http://[IP_LOCALE_DELL_APPLICATION_SERVER]:1880
 - **InfluxDB**    : http://[IP_LOCALE_DELL_APPLICATION_SERVER]:8086
-- **Grafana**     : http://[IP_LOCALE_DELL_APPLICATION_SERVER]:3000
-Per accertarsi dell'IPv4 dell'Application eseguire il comando:\
+- **Grafana**     : http://[IP_LOCALE_DELL_APPLICATION_SERVER]:3000\
+Per accertarsi dell'IPv4 dell'Application eseguire il comando:
 ```bash
 $ ip a
 ```
-oppure \
+oppure 
 ```bash
 $ ifconfig
 ```
