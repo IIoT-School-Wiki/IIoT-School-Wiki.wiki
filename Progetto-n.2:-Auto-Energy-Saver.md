@@ -71,6 +71,7 @@ Riempire i campi con i seguenti parametri di configurazione: <br>
 Infine, aggiungere un **broker MQTT** sotto _Data Transmission_: <br>
 <img width="560" height="560" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home3.png"/> <br>
 In questo progetto verranno sfruttati i messaggi di **Uplink** e **Downlink** di _due_ sensori. Perciò conviene impostare una variabile di ambiente sui percorsi gerarchici del **Topic** che associa il proprio **devEUI univoco** al sensore: <br>
+**NOTA**: _<ins>poichè si tratta di un comando di **accensione/spegnimento** della presa smart è opportuno impostare il **QoS a 2**. Per ulteriori informazioni consultare la [sezione 7](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/7.-Il-protocollo-MQTT#livelli-di-qos) rigurdante il **protocollo MQTT**</ins>_ <br>
 <img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home1.png"/> <br>
 <br>
 Per aggiungere il sensore spostarsi sulla scheda _Device_:<br>
@@ -150,4 +151,219 @@ Recarsi nel **menù ad hamburger in alto a sinistra > Manage palette > Install**
 Il flusso Node-RED è stato organizzato in _tre_ parti:
 1. **Spegnimento remoto Smart Socket con sensore montato su Arduino**:
 <img width="961" height="132" alt="image" src="https://github.com/user-attachments/assets/1dff795e-ceda-4278-892f-9c33dfa767b6" /> <br>
+- Questo circuito Arduino è dotato di _due_ sensori:
+    - Il **modulo line tracking sensor module KY-033**, utilizza una **luce infrarossi** per rilevare se una superficie è **riflettente (bianco)** o **opaca (nera)**. Perciò questo sensore è utilizzabile anche come un pulsante;
+    - Il **modulo fotoresistor KY-018**, noto anche come **LDR (Light-Dependent Resistor)** misura l'intensità della luce ambientale.
+- I valori misurati (_motion_ e _light_) vengono inviati tramite seriale all'**Application** a cui è collegato in formato **JSON**;
+- Il nodo _json node_ denominato _"JSON Parser"_ interpreta il JSON e lo invia al nodo _"function"_;
+- Il nodo _"function"_ contiene la funzione **JavaScript** _"remote_power"_ che sfrutta il metodo **parse** della classe **JSON** per recuperare i campi _motion_ e _light_ ricevuti come riportato nel [codice](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/sources/remote_power.js) qui sotto esposto:
+```javascript
+/*
+Angelo De Florio
+remote_power.js
 
+Funzione che serve per accendere/spegnere
+la Smart Socket da remoto, tramite interfaccia
+seriale
+*/
+// Costanti
+const motion  = Number(JSON.parse(msg.payload.motion));
+const light   = Number(JSON.parse(msg.payload.light));
+// Cooldown in millisecondi
+const COOLDOWN = 5000; // 5 secondi
+
+// Stato precedente del sensore
+const previousMotion = context.get("previousMotion") || 0;
+
+// Istante dell'ultimo comando
+const lastAction = context.get("lastAction") || 0;
+const now = Date.now();
+
+function createDownlink(hex, topic) {
+    let out = {};
+    out.topic = topic;
+    out.payload = {
+        "confirmed": false,
+        "fPort": 85,
+        "data": Buffer.from(hex, "hex").toString("base64")
+    };
+    return out;
+}
+
+// Rilevamento automatico ambiente in base ai lumens
+if (light < 150 && light > 100) {
+    node.status(
+        {
+            fill:"brown",
+            shape:"ring",
+            text:"Stanza: soggiorno " + light + " lumens"
+        }
+    );
+} else if (light < 300 && light > 200) {
+    node.status(
+        {
+            fill:"blue",
+            shape:"ring",
+            text: "Stanza: bagno" + light + " lumens"
+        }
+    );
+} else {
+    node.status(
+        {
+            fill:"red",
+            shape:"ring",
+            text: "Stanza: non definita" + light + " lumens"
+        }
+    )
+}
+
+// Memorizza lo stato attuale del sensore
+context.set("previousMotion", motion);
+
+// Esegui il comando solo sul passaggio 0 -> 1
+const newMotionEvent = (motion === 1 && previousMotion === 0);
+
+if (!newMotionEvent) {
+    return null;
+}
+
+// Controllo cooldown
+if (now - lastAction < COOLDOWN) {
+    node.warn("Comando ignorato: cooldown attivo");
+    return null;
+}
+
+// Memorizza il momento dell'azione
+context.set("lastAction", now);
+
+let socketState = global.get("socketState") || 0;
+let downlinkHex;
+
+if (socketState !== 1) {
+    downlinkHex = "080100ff";
+    node.warn("Accensione remota della presa...");
+    global.set("socketState", 1);
+} else {
+    downlinkHex = "080000ff";
+    node.warn("Spegnimento remoto della presa...");
+    global.set("socketState", 0);
+}
+
+return createDownlink(
+    downlinkHex,
+    "energysaver/downlink/24e124148c400670"
+);
+```
+- L'uscita di questo nodo _"function"_ porta al nodo _"mqtt out"_ con topic **energysaver/downlink/[devEUI della Smart Socket]**. <br>
+<img width="794" height="719" alt="image" src="https://github.com/user-attachments/assets/b9e147eb-d0aa-4d9c-8a95-dddbf2a45afe" /> <br>
+<img width="632" height="538" alt="image" src="https://github.com/user-attachments/assets/6432e82f-cfe0-4b95-9406-fc7cc8b026c4" /> <br>
+**NOTA**: _<ins>poichè si tratta di un comando di **accensione/spegnimento** della presa smart è opportuno impostare il **QoS a 2**. Per ulteriori informazioni consultare la [sezione 7](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/7.-Il-protocollo-MQTT#livelli-di-qos) rigurdante il **protocollo MQTT**</ins>_ <br>
+
+2. **Rilevemento del movimento con l'Indoor Ambience Monitor Sensor AM319-HCHO**
+<img width="1192" height="143" alt="image" src="https://github.com/user-attachments/assets/1d2a5adb-ebfd-478a-b3b2-3681a5ee07b6" /> <br>
+- Il sensore **Indoor AM319** trasmette dei dati grezzi (**Raw**) che il gateway capta, decodifica con un decoder in JavaScript apposito per il modello del sensore ed invia il JSON ottenuto come **messaggio Uplink** al broker MQTT che lo inoltra all'**Application (Node-RED)**;
+- In questa parte del flusso il nodo _"function"_ è denominato _"indoor_motion_parser"_ ed interpreta i campi JSON **pir** e **light_level** generati dalla presa. In base al valore (1 = luce/movimento presente o 0 = luce/movimento assente) di questi due campi numerici si eseguono delle istruzioni come mostrato nel [codice](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/sources/indoor_motion_parser.js):
+```javascript
+/*
+Angelo De Florio
+indoor_motion_parser.js
+
+Rileva la presenza/assenza di
+movimento e luce (NON l'intensità)
+*/
+// Costanti
+const timeout = 0.1; // minuti
+const motion  = Number(JSON.parse(msg.payload).pir);
+const light   = Number(JSON.parse(msg.payload).light_level);
+node.warn(motion);
+
+/*
+Funzione createDownlink(hex):
+Funzionamento:
+    Permette di creare un payload Downlink
+    in JSON per inviare determinati
+    comandi come l'accensione e lo spegnimento
+
+Parametri:
+    - hex: valore esadecimale del payload
+*/
+function createDownlink(hex) {
+    let out = {};
+    out.topic = "energysaver/downlink/24e124148c400670";
+    out.payload = {
+        "confirmed": false,
+        "fPort": 85,
+        "data": Buffer.from(hex, "hex").toString("base64")
+    };
+    return out;
+}
+
+// Variabile globale Node-RED per memorizzare l'ultimo movimento
+let lastMotion = global.get("lastMotion") || Date.now();
+// Variabile che contiene il valore esadecimale del payload
+let downlinkHex;
+/*
+Se la persona è presente
+o la luce è accesa...
+*/
+if (motion === 1 || light === 1) {
+    // ...allora procedo a verificare lo stato della presa
+    // Valore esadecimale di accensione
+    downlinkHex = "080100ff"; 
+    // Movimento attuale
+    global.set("lastMotion", Date.now());
+    
+    // Invio lo stato del nodo a Node-RED
+    node.status({
+        fill: "green",
+        shape: "ring",
+        text: "Rilevato movimeto! Presa: " + (global.get("socketState") === 1 ? "ON" : "OFF")
+    });
+
+    // Se la presa è spenta...
+    if (global.get("socketState") !== 1) {
+        // ...effettuo l'accensione
+        node.warn("Accensione...");
+        // aggiorno lo stato globale della presa
+        global.set("socketState", 1);
+        // chiamo la funzione per creare il payload JSON
+        return createDownlink(downlinkHex);
+    }
+
+    // Esco dalla funzione
+    return null;
+}
+// ...altrimenti
+// calcolo il tempo trascorso in minuti
+let elapsed = (Date.now() - lastMotion) / 60000;
+// Aggiorno lo stato del nodo in Node-RED segnalando l'assenza
+node.status({
+    fill: "yellow",
+    shape: "ring",
+    text: "Assente da " + elapsed.toFixed(3) + " minuti. Presa: " + (global.get("socketState") === 1 ? "ON" : "OFF")
+});
+
+// Se il tempo è scaduto e la presa è accesa...
+if (elapsed >= timeout && global.get("socketState") !== 0) {
+    // ...allora effettuo lo spegnimento
+    node.warn("Tempo scaduto! Spegnimento presa in corso...");
+
+    // valore esadecimale di accensione
+    downlinkHex = "080000ff";
+    // aggiorno lo stato globale della presa
+    global.set("socketState", 0);
+    // chiamo la funzione per creare il payload JSON
+    return createDownlink(downlinkHex);
+}
+
+// Esco dalla funzione
+return null;
+```
+- Anche in questo caso, il nodo _"function"_ porta al nodo _"mqtt out"_ con topic **energysaver/downlink/[devEUI della Smart Socket]**.
+
+4. **Test payload accensione/spegnimento Smart Socket**
+<img width="728" height="220" alt="image" src="https://github.com/user-attachments/assets/8b7cf164-1c7d-4e6b-ba0c-005a8a4238cd" /> <br>
+Due semplici nodi _"inject"_ che inviano un valore _true_ o _false_ per accendere o spegnere la presa. Il codice JavaScript è il seguente:
+```javascript
+
+```
