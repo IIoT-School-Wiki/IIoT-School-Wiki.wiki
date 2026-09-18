@@ -427,7 +427,7 @@ Per la configurazione iniziale consultare la sezione [8. InfluxDB](https://githu
 ## 6. Configurazione Node-RED
 ![Flusso Node-RED](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Flow-Node-RED.png)
 Prima di procedere nella spiegazione del flusso e per garantire la ripetibilità, è necessario installare dei nodi specifici.\
-Recarsi dal **menù ad hamburger in alto a sinistra > Manage palette > Install**, cercare ed installare i seguenti nodi:
+Recarsi nel **menù ad hamburger in alto a sinistra > Manage palette > Install**, cercare ed installare i seguenti nodi:
 ![Nodi da installare](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Node-RED_Nodes_to_install.png) \
 Il flusso Node-RED è stato organizzato in _tre_ parti:
 1. **Rilevamento dati dal sensore a ultrasuoni**:
