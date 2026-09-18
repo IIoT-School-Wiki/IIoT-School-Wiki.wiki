@@ -300,7 +300,7 @@ void loop() {
 
 ## 2. Configurazione Gateway
 ### Network Server
-Per garantire l'inoltro dei pacchetti al **broker MQTT* e la decodifica del **dati Raw, grezzi (i payload)**, è necessario configurare il **Network Server** integrato nel gateway, creando una applicazione all'interno del **Network Server** e aggiungendo il **dispositivo LoRaWAN (sensore)**:
+Per garantire l'inoltro dei pacchetti al **broker MQTT** e la decodifica del **dati Raw, grezzi (i payload)**, è necessario configurare il **Network Server** integrato nel gateway, creando una applicazione all'interno del **Network Server** e aggiungendo il **dispositivo LoRaWAN (sensore)**:
 Recarsi nel pannello laterale _Network Server_, come mostrato in figura: <br>
 <img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home.png"/> <br>
 Cliccare sulla scheda _Applications_: <br>
