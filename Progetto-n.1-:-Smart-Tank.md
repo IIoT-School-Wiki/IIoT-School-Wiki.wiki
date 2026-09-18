@@ -538,8 +538,8 @@ if (Number.isFinite(distance) && distance > 0) {
 
 return null;
 ```
-<img width="635" height="745" alt="image" src="https://github.com/user-attachments/assets/988f6be2-daf3-44be-bbf5-cbae11140a2c" /> <br>
-<img width="635" height="748" alt="image" src="https://github.com/user-attachments/assets/8730a79b-5027-4ec0-88e3-6c280928a1a2" /> <br>
+<img width="635" height="745" alt="JS Node-RED" src="https://github.com/user-attachments/assets/988f6be2-daf3-44be-bbf5-cbae11140a2c" /> <br>
+<img width="635" height="748" alt="JS Node-RED" src="https://github.com/user-attachments/assets/8730a79b-5027-4ec0-88e3-6c280928a1a2" /> <br>
 Inoltre, sono disponibili due schede _"On start"_ e _"On stop"_ per chi desiderasse effettuare una o più istruzioni all'avvio o alla terminazione del flusso.
 
 2. **Simulazione payload Arduino e InfluxDB**: <br>
@@ -552,15 +552,17 @@ I due nodi _"inject"_ permettono di iniettare delle stringhe via seriale che pos
 ## 7. Configurazione Grafana
 Accedere a **Grafana** sulla porta _3000_:
 1. Accedere al pannello _Data sources_ sotto il menù _Connections_:
-![Grafana Data Sources](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Grafana.png) \
+![Grafana Data Sources](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Grafana.png)
 2. Aggiungere una **nuova sorgente dati**:
-<img width="1919" height="825" alt="image" src="https://github.com/user-attachments/assets/17941e04-1d02-4b63-859b-443c83ee1bf7" /> <br>
+<img width="1919" height="625" alt="image" src="https://github.com/user-attachments/assets/17941e04-1d02-4b63-859b-443c83ee1bf7" /> <br>
 3. Cercare _"influxdb"_ nella barra di ricerca e aggiungerlo come sorgente:
-<img width="1919" height="826" alt="image" src="https://github.com/user-attachments/assets/c3c9c333-8263-4433-847c-eaad2b496a7f" /> <br>
-4. Impostare come _"Query language"_ **Flux**
-
-
-
+<img width="1919" height="626" alt="image" src="https://github.com/user-attachments/assets/c3c9c333-8263-4433-847c-eaad2b496a7f" /> <br>
+4. Impostare come _"Query language"_ **Flux**:
+<img width="1919" height="634" alt="image" src="https://github.com/user-attachments/assets/45163714-710f-4c85-ace4-daf05d4ab203" /> <br>
+5. Impostare nella sezione HTTP [l'IPv4 del container](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/Progetto-n.1-:-Smart-Tank#schema-delle-porte) di **InfluxDB**:
+<img width="1919" height="634" alt="image" src="https://github.com/user-attachments/assets/c1cf5c65-f8d8-4c68-bd55-fa727318f7c3" /> <br>
+6. Impostare la sezione **Auth** come mostrato in figura ed inserire l'[**Initial Operator Token**](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/8.-InfluxDB#initial-operator-token) ed il nome del [bucket](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/8.-InfluxDB#configurazione-iniziale) inserito nella configurazione iniziale:
+<img width="1919" height="605" alt="image" src="https://github.com/user-attachments/assets/442825ff-325d-43fa-8a2e-bab6deb9059d" /> <br>
 
 # Risultato finale
 ![Risultato](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Risultato.jpg) <br>
