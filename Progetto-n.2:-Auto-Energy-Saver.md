@@ -246,7 +246,7 @@ Per avviare i container:
 ```bash
 $ sudo docker compose up -d
 ```
-**NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download (pulling) dell'immagine.</ins>_ <br>
+**NOTA**: _il primo avvio potrebbe richiedere un po' di tempo per il download (pulling) dell'immagine._ <br>
 
 ## 5. Configurazione Node-RED
 ![Flusso Node-RED](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Flow-Node-RED.png)
