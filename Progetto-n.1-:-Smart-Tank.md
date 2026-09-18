@@ -392,17 +392,12 @@ services:
       - influxdb
 ```
 Una volta terminata la creazione e modifica del file, uscire dall'editor salvando le modifiche premendo la combinazione di tasti **CTRL + X**, poi il tasto **Y** e infine **INVIO**.\
-Per avviare i container:
-```bash
-$ sudo docker compose up -d
-```
-**NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download (pulling) delle immagini.</ins>_ <br>
 ### Schema delle porte
 - **Broker MQTT** : http://[IP_LOCALE_DEL_PI2]:1883
 - **Node-RED**    : http://[IP_LOCALE_DELL_APPLICATION_SERVER]:1880
 - **InfluxDB**    : http://[IP_LOCALE_DELL_APPLICATION_SERVER]:8086
 - **Grafana**     : http://[IP_LOCALE_DELL_APPLICATION_SERVER]:3000\
-Per accertarsi dell'IPv4 dell'Application eseguire il comando:
+Per accertarsi dell'IPv4 del **broker MQTT/Application**, eseguire il comando tramite **SSH**:
 ```bash
 $ ip a
 ```
@@ -410,6 +405,20 @@ oppure
 ```bash
 $ ifconfig
 ```
+Per verificare i vari indirizzi IPv4 della subnet Docker, eseguire il comando tramite terminale o **SSH** nella stessa cartella del **docker-compose.yml**:
+```bash
+$ docker inspect smart-tank_default
+```
+Per evitare problemi di permessi all'accesso USB - Seriale dell'Arduino, digitare sul terminale o **SSH** dell'**Application**:
+```bash
+$ sudo chmod 666 /dev/ttyACM0
+```
+Per avviare i container:
+```bash
+$ sudo docker compose up -d
+```
+**NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download (pulling) delle immagini.</ins>_ <br>
+
 ## 5. Configurazione InfluxDB
 Per la configurazione iniziale consultare la sezione [8. InfluxDB](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/8.-InfluxDB#configurazione-iniziale).\
 <img width="537" height="398" alt="image" src="https://github.com/user-attachments/assets/d883a9d7-4400-424c-92da-4a950141b313" /> <br>
@@ -541,6 +550,16 @@ I due nodi _"inject"_ permettono di iniettare delle stringhe via seriale che pos
 ![Flowfuse](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Dashboard_Flowfuse_Node-RED.png)
 
 ## 7. Configurazione Grafana
+Accedere a **Grafana** sulla porta _3000_:
+1. Accedere al pannello _Data sources_ sotto il menù _Connections_:
+![Grafana Data Sources](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Grafana.png) \
+2. Aggiungere una **nuova sorgente dati**:
+<img width="1919" height="825" alt="image" src="https://github.com/user-attachments/assets/17941e04-1d02-4b63-859b-443c83ee1bf7" /> <br>
+3. Cercare _"influxdb"_ nella barra di ricerca e aggiungerlo come sorgente:
+<img width="1919" height="826" alt="image" src="https://github.com/user-attachments/assets/c3c9c333-8263-4433-847c-eaad2b496a7f" /> <br>
+4. Impostare come _"Query language"_ **Flux**
+
+
 
 
 # Risultato finale
