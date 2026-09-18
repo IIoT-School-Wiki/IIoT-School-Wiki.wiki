@@ -399,7 +399,9 @@ $ sudo docker compose up -d
 **NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download (pulling) delle immagini.</ins>_
 
 ## 5. Configurazione InfluxDB
-Per la configurazione iniziale consultare la sezione [8. InfluxDB](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/8.-InfluxDB#configurazione-iniziale).
+Per la configurazione iniziale consultare la sezione [8. InfluxDB](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/8.-InfluxDB#configurazione-iniziale).\
+<img width="537" height="398" alt="image" src="https://github.com/user-attachments/assets/d883a9d7-4400-424c-92da-4a950141b313" /> <br>
+<img width="481" height="446" alt="image" src="https://github.com/user-attachments/assets/83c257da-5474-425d-b2f4-e4121dbbd661" /> <br>
 
 ## 6. Configurazione Node-RED
 ![Flusso Node-RED](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Flow-Node-RED.png)
