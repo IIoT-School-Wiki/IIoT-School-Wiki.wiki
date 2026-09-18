@@ -69,10 +69,10 @@ Aggiungere una applicazione: <br>
 Riempire i campi con i seguenti parametri di configurazione: <br>
 <img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home.png"/> <br>
 Infine, aggiungere un **broker MQTT** sotto _Data Transmission_: <br>
-<img width="560" height="560" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home3.png"/> <br>
+<img width="582" height="198" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home3.png"/> <br>
 In questo progetto verranno sfruttati i messaggi di **Uplink** e **Downlink** di _due_ sensori. Perciò conviene impostare una variabile di ambiente sui percorsi gerarchici del **Topic** che associa il proprio **devEUI univoco** al sensore: <br>
 **NOTA**: _<ins>poichè si tratta di un comando di **accensione/spegnimento** della presa smart è opportuno impostare il **QoS a 2**. Per ulteriori informazioni consultare la [sezione 7](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/7.-Il-protocollo-MQTT#livelli-di-qos) rigurdante il **protocollo MQTT**</ins>_ <br>
-<img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home1.png"/> <br>
+<img width="1225" height="627" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home1.png"/> <br>
 <br>
 Per aggiungere il sensore spostarsi sulla scheda _Device_:<br>
 <img width="1440" height="100" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home6.png"/> <br>
@@ -148,12 +148,12 @@ $ sudo docker compose up -d
 Prima di procedere nella spiegazione del flusso e per garantire la ripetibilità, è necessario installare dei nodi specifici.\
 Recarsi nel **menù ad hamburger in alto a sinistra > Manage palette > Install**, cercare ed installare i seguenti nodi:\
 <img width="846" height="717" alt="image" src="https://github.com/user-attachments/assets/302e9b08-0d9d-45cc-a8f1-63f0a2425963" /> <br>
-Il flusso Node-RED è stato organizzato in _tre_ parti:
+Il flusso Node-RED è stato organizzato in _quattro_ parti:
 1. **Spegnimento remoto Smart Socket con sensore montato su Arduino**:
 <img width="961" height="132" alt="image" src="https://github.com/user-attachments/assets/1dff795e-ceda-4278-892f-9c33dfa767b6" /> <br>
 - Questo circuito Arduino è dotato di _due_ sensori:
     - Il **modulo line tracking sensor module KY-033**, utilizza una **luce infrarossi** per rilevare se una superficie è **riflettente (bianco)** o **opaca (nera)**. Perciò questo sensore è utilizzabile anche come un pulsante;
-    - Il **modulo fotoresistor KY-018**, noto anche come **LDR (Light-Dependent Resistor)** misura l'intensità della luce ambientale.
+    - Il **modulo fotoresistor KY-018**, noto anche come **LDR (Light-Dependent Resistor)** misura l'intensità della luce ambientale in base alla collocazione del circuito Arduino.
 - I valori misurati (_motion_ e _light_) vengono inviati tramite seriale all'**Application** a cui è collegato in formato **JSON**;
 - Il nodo _json node_ denominato _"JSON Parser"_ interpreta il JSON e lo invia al nodo _"function"_;
 - Il nodo _"function"_ contiene la funzione **JavaScript** _"remote_power"_ che sfrutta il metodo **parse** della classe **JSON** per recuperare i campi _motion_ e _light_ ricevuti come riportato nel [codice](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/sources/remote_power.js) qui sotto esposto:
@@ -169,7 +169,12 @@ seriale
 // Costanti
 const motion  = Number(JSON.parse(msg.payload.motion));
 const light   = Number(JSON.parse(msg.payload.light));
-// Cooldown in millisecondi
+/*
+Cooldown in millisecondi:
+L'implementazione del cooldown è fondamentale per
+assicurarsi che la Smart Socket non riceva
+comandi di accensione/spegnimento ripetutamente
+*/
 const COOLDOWN = 5000; // 5 secondi
 
 // Stato precedente del sensore
@@ -179,6 +184,17 @@ const previousMotion = context.get("previousMotion") || 0;
 const lastAction = context.get("lastAction") || 0;
 const now = Date.now();
 
+/*
+Funzione createDownlink(hex):
+Funzionamento:
+    Permette di creare un payload Downlink
+    in JSON per inviare determinati
+    comandi come l'accensione e lo spegnimento
+
+Parametri:
+    - hex:   valore esadecimale del payload
+    - topic: specifica l'argomento MQTT su cui pubblicare il messaggio
+*/
 function createDownlink(hex, topic) {
     let out = {};
     out.topic = topic;
@@ -204,7 +220,7 @@ if (light < 150 && light > 100) {
         {
             fill:"blue",
             shape:"ring",
-            text: "Stanza: bagno" + light + " lumens"
+            text: "Stanza: bagno " + light + " lumens"
         }
     );
 } else {
@@ -212,12 +228,16 @@ if (light < 150 && light > 100) {
         {
             fill:"red",
             shape:"ring",
-            text: "Stanza: non definita" + light + " lumens"
+            text: "Stanza: non definita " + light + " lumens"
         }
     )
 }
 
-// Memorizza lo stato attuale del sensore
+/*
+Memorizza lo stato attuale del sensore memorizzando il contesto.
+Il contesto in Node-RED serve a memorizzare dati e condividere
+informazioni tra i nodi al di fuori del normale flusso dei messaggi
+*/
 context.set("previousMotion", motion);
 
 // Esegui il comando solo sul passaggio 0 -> 1
@@ -236,6 +256,7 @@ if (now - lastAction < COOLDOWN) {
 // Memorizza il momento dell'azione
 context.set("lastAction", now);
 
+// Variabile che riceve lo stato globale della presa
 let socketState = global.get("socketState") || 0;
 let downlinkHex;
 
@@ -249,6 +270,7 @@ if (socketState !== 1) {
     global.set("socketState", 0);
 }
 
+// Creazione del payload downlink
 return createDownlink(
     downlinkHex,
     "energysaver/downlink/24e124148c400670"
@@ -361,9 +383,68 @@ return null;
 ```
 - Anche in questo caso, il nodo _"function"_ porta al nodo _"mqtt out"_ con topic **energysaver/downlink/[devEUI della Smart Socket]**.
 
+3. **Rilevamento dello stato della presa**
+<img width="781" height="149" alt="image" src="https://github.com/user-attachments/assets/5bcef937-6c3f-43e7-a146-9da2fb001ca5" /> <br>
+La Smart Socket invia periodicamente un payload che ne indica lo stato di alimentazione. Lo stato viene memorizzato in una **variabile globale del flusso**:
+```javascript
+/*
+Angelo De Florio
+status_parser.js
+
+Interpreta lo stato della presa ricevendo
+un payload periodico dal Network Server
+tramite broker MQTT
+*/
+let payload;
+
+// Provo ad effettuare il parsing del payload
+try {
+    payload = JSON.parse(msg.payload);
+} catch (err) {
+    node.error("Payload JSON non valido", msg);
+return null;
+
+}
+
+/*
+Aggiorno lo stato della presa con
+una variabile globale del flusso
+Node-RED
+*/
+let state = Number(payload.socket_status);
+node.warn("Stato presa: " + state);
+if (state === 1 || state === 0) {
+    global.set("socketState", state);
+}
+return null;
+```
+
 4. **Test payload accensione/spegnimento Smart Socket**
 <img width="728" height="220" alt="image" src="https://github.com/user-attachments/assets/8b7cf164-1c7d-4e6b-ba0c-005a8a4238cd" /> <br>
 Due semplici nodi _"inject"_ che inviano un valore _true_ o _false_ per accendere o spegnere la presa. Il codice JavaScript è il seguente:
 ```javascript
+/*
+Angelo De Florio
+socket_power.js
+*/
+let out;
+if (msg.payload) {
+    out = {};
+    out.topic = "energysaver/downlink/24e124148c400670";
+    out.payload = {
+        "confirmed" : false,
+        "fPort"     : 85,
+        "data"      : Buffer.from("080100ff", "hex").toString("base64")
+    };
+    return out;
+}
 
+out = {};
+out.topic = "energysaver/downlink/24e124148c400670";
+out.payload = {
+    "confirmed" : false,
+    "fPort"     : 85,
+    "data"      : Buffer.from("080000ff", "hex").toString("base64")
+};
+return out;
 ```
