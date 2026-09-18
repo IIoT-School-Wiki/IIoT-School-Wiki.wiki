@@ -36,7 +36,7 @@ Lo scopo di questo progetto è quello di sfruttare un sensore Arduino per l'acce
     - **Display**: Display interface (DSI)
     - **Micro SD**: Micro SD card slot
     - **Graphics**: VideoCore IV 3D graphics core
-- Milesight LoRaWAN Gateway
+- **Milesight LoRaWAN Gateway**
     - **Model**: UG65-L04EU-868M-EA
     - **Region**: EU868
     - **Firmware Version**: 60.0.0.45
