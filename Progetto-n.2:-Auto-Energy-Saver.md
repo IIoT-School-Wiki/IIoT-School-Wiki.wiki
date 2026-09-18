@@ -97,7 +97,7 @@ Generalmente i **sensori LoRaWAN** sono dotati di un **tag NFC** e, solo su alcu
 <img width="1264" height="329" alt="Milesight Homepage" src="https://github.com/user-attachments/assets/eb7a5c9e-7441-46dd-9257-b50cb1445139" /> <br>
 
 ## 4. Configurazione Docker
-L'**Application Server** è stato creato servendosi di un laptop con una installazione del sistema operativo **Debian 13 Trixe GNU/Linux**, in modo tale da centralizzare l'infrastruttura su _un solo_ **container [Docker](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/Docker) virtuale**. \
+L'**Application Server** è stato creato servendosi di un laptop con una installazione del sistema operativo **Debian 13 Trixe GNU/Linux**, in modo tale da centralizzare l'infrastruttura su _un solo_ **container [Docker](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/5.-Docker) virtuale**. \
 Aprire il terminale sulla macchina Linux e creare il file [docker-compose.yml](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/docker/auto-energy-saver/docker-compose.yml) con il comando **nano**, l'editor di testo CLI di Linux più diffuso, quindi eseguire:
 ```bash
 nano docker-compose.yml
