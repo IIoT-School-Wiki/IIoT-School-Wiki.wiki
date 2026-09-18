@@ -65,11 +65,11 @@ Cliccare sulla scheda _Applications_: <br>
 <img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home1.png"/> <br>
 ### Application
 Aggiungere una applicazione: <br>
-<img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home2.png"/> <br>
+<img width="741" height="726" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home2.png"/> <br>
 Riempire i campi con i seguenti parametri di configurazione: <br>
-<img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home.png"/> <br>
+<img width="1918" height="837" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home.png"/> <br>
 Infine, aggiungere un **broker MQTT** sotto _Data Transmission_: <br>
-<img width="582" height="198" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home3.png"/> <br>
+<img width="592" height="550" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home3.png"/> <br>
 In questo progetto verranno sfruttati i messaggi di **Uplink** e **Downlink** di _due_ sensori. Perciò conviene impostare una variabile di ambiente sui percorsi gerarchici del **Topic** che associa il proprio **devEUI univoco** al sensore: <br>
 **NOTA**: _<ins>poichè si tratta di un comando di **accensione/spegnimento** della presa smart è opportuno impostare il **QoS a 2**. Per ulteriori informazioni consultare la [sezione 7](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/7.-Il-protocollo-MQTT#livelli-di-qos) rigurdante il **protocollo MQTT**</ins>_ <br>
 <img width="1225" height="627" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home1.png"/> <br>
