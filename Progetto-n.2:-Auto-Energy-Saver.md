@@ -59,41 +59,40 @@ Lo scopo di questo progetto è quello di sfruttare un sensore Arduino per l'acce
 # 2. Configurazione Gateway
 ### Network Server
 Per garantire l'inoltro dei pacchetti al **broker MQTT** e la decodifica del **dati Raw, grezzi (i payload)**, è necessario configurare il **Network Server** integrato nel gateway, creando una applicazione all'interno del **Network Server** e aggiungendo il **dispositivo LoRaWAN (sensore)**:
-Recarsi nel pannello laterale _Network Server_, come mostrato in figura: <br>
+- Recarsi nel pannello laterale _Network Server_, come mostrato in figura: <br>
 <img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home.png"/> <br>
-Cliccare sulla scheda _Applications_: <br>
+- Cliccare sulla scheda _Applications_: <br>
 <img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home1.png"/> <br>
 ### Application
-Aggiungere una applicazione: <br>
-<img width="741" height="726" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home2.png"/> <br>
-Riempire i campi con i seguenti parametri di configurazione: <br>
-<img width="1918" height="837" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home.png"/> <br>
-Infine, aggiungere un **broker MQTT** sotto _Data Transmission_: <br>
+- Aggiungere una applicazione: <br>
+<img width="1918" height="837" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home2.png"/> <br>
+- Riempire i campi con i seguenti parametri di configurazione: <br>
+<img width="632" height="195" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home.png"/> <br>
+- Infine, aggiungere un **broker MQTT** sotto _Data Transmission_: <br>
 <img width="592" height="550" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home3.png"/> <br>
-In questo progetto verranno sfruttati i messaggi di **Uplink** e **Downlink** di _due_ sensori. Perciò conviene impostare una variabile di ambiente sui percorsi gerarchici del **Topic** che associa il proprio **devEUI univoco** al sensore: <br>
-**NOTA**: _<ins>poichè si tratta di un comando di **accensione/spegnimento** della presa smart è opportuno impostare il **QoS a 2**. Per ulteriori informazioni consultare la [sezione 7](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/7.-Il-protocollo-MQTT#livelli-di-qos) rigurdante il **protocollo MQTT**</ins>_ <br>
+- In questo progetto verranno sfruttati i messaggi di **Uplink** e **Downlink** di _due_ sensori. Perciò conviene impostare una variabile di ambiente sui percorsi gerarchici del **Topic** che associa il proprio **devEUI univoco** al sensore: <br>
+**NOTA**: _poichè si tratta di un comando di **accensione/spegnimento** della presa smart è opportuno impostare il **QoS a 2**. Per ulteriori informazioni consultare la [sezione 7](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/7.-Il-protocollo-MQTT#livelli-di-qos) rigurdante il **protocollo MQTT**_ <br>
 <img width="1225" height="627" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home1.png"/> <br>
-<br>
-Per aggiungere il sensore spostarsi sulla scheda _Device_:<br>
-<img width="1440" height="100" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home6.png"/> <br>
-Aggiungere il dispositivo:<br>
+- Per aggiungere il sensore spostarsi sulla scheda _Device_:<br>
+<img width="1918" height="228" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home6.png"/> <br>
+- Aggiungere il dispositivo:<br>
 <img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home7.png"/> <br>
-Inserire i seguenti parametri di configurazione:<br>
-**NOTA**: selezionare l'applicazione appena creata ed il **codec del rispettivo modello** \
-<img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home2.png"/> <br>
+- Inserire i seguenti parametri di configurazione:<br>
+**NOTA**: selezionare l'applicazione appena creata ed il **codec del rispettivo modello**
+<img width="741" height="726" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home2.png"/> <br>
 
 ## 3. Configurazione sensore
 Generalmente i **sensori LoRaWAN** sono dotati di un **tag NFC** e, solo su alcuni modelli, anche una porta **USB-C** per la configurazione iniziale, spegnere/accendere il dispositivo o visualizzare le relative informazioni. \
-Sul sensore, svitare la vite sul pannello posteriore e sfilarlo delicatamente: <br>
+- Sul sensore, svitare la vite sul pannello posteriore e sfilarlo delicatamente: <br>
 <img width="660" height="850" alt="Sensore" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Sensore.jpg"/> <br>
-Inserire il cavo USB-C nella porta sul lato destro del compartimento batterie facendo passare il cavo per condotto del lato sinistro. <br>
+- Inserire il cavo USB-C nella porta sul lato destro del compartimento batterie facendo passare il cavo per condotto del lato sinistro. <br>
 <img width="660" height="850" alt="Sensore" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Sensore1.jpg"/> <br>
-Richiudere il pannello serrando a fondo la vite. \
-Inserire il il cavo USB-A alla porta dell'alimentatore in dotazione: \
+- Richiudere il pannello serrando a fondo la vite. 
+- Inserire il il cavo USB-A alla porta dell'alimentatore in dotazione: \
 <img width="297" height="434" alt="Sensore" src="https://github.com/user-attachments/assets/6257be2d-42b6-4b65-94f1-7ac61dea4274" /> <br>
-Se necessario, premere il tasto di accensione posto sul lato superiore del sensore: \
+- Se necessario, premere il tasto di accensione posto sul lato superiore del sensore: \
 <img width="515" height="924" alt="Sensore" src="https://github.com/user-attachments/assets/2ab811da-824b-46c0-b91b-d9e52fd83458" /> <br>
-Dopo l'accensione il **sensore** invierà il primo payload al gateway segnalando la corretta attivazione: <br>
+- Dopo l'accensione il **sensore** invierà il primo payload al gateway segnalando la corretta attivazione: <br>
 <img width="1264" height="329" alt="Milesight Homepage" src="https://github.com/user-attachments/assets/eb7a5c9e-7441-46dd-9257-b50cb1445139" /> <br>
 
 ## 4. Configurazione Docker
@@ -448,3 +447,5 @@ out.payload = {
 };
 return out;
 ```
+
+# Risultato finale
