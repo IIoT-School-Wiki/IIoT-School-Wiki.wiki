@@ -396,8 +396,20 @@ Per avviare i container:
 ```bash
 $ sudo docker compose up -d
 ```
-**NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download (pulling) delle immagini.</ins>_
-
+**NOTA**: _<ins>il primo avvio potrebbe richiedere un po' di tempo per il download (pulling) delle immagini.</ins>_ <br>
+### Schema delle porte
+- **Broker MQTT** : http://[IP_LOCALE_DEL_PI2]:1883
+- **Node-RED**    : http://[IP_LOCALE_DELL_APPLICATION_SERVER]:1880
+- **InfluxDB**    : http://[IP_LOCALE_DELL_APPLICATION_SERVER]:8086
+- **Grafana**     : http://[IP_LOCALE_DELL_APPLICATION_SERVER]:3000
+Per accertarsi dell'IPv4 dell'Application eseguire il comando:\
+```bash
+$ ip a
+```
+oppure \
+```bash
+$ ifconfig
+```
 ## 5. Configurazione InfluxDB
 Per la configurazione iniziale consultare la sezione [8. InfluxDB](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/8.-InfluxDB#configurazione-iniziale).\
 <img width="537" height="398" alt="image" src="https://github.com/user-attachments/assets/d883a9d7-4400-424c-92da-4a950141b313" /> <br>
@@ -527,3 +539,9 @@ I due nodi _"inject"_ permettono di iniettare delle stringhe via seriale che pos
 3. **Dashboard Flowfuse**:
 **Flowfuse** è una piattaforma aziendale e industriale ed è un interessante set di nodi progettato per gestire, scalare e proteggere applicazioni basate su Node-RED anche a livello professionale. \
 ![Flowfuse](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Dashboard_Flowfuse_Node-RED.png)
+
+## 7. Configurazione Grafana
+
+
+# Risultato finale
+![Risultato](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Risultato.jpg) <br>
