@@ -65,7 +65,7 @@ Per garantire l'inoltro dei pacchetti al **broker MQTT** e la decodifica del **d
 <img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home1.png"/> <br>
 ### Application
 - Aggiungere una applicazione: <br>
-<img width="1918" height="837" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home2.png"/> <br>
+<img width="1718" height="637" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home2.png"/> <br>
 - Riempire i campi con i seguenti parametri di configurazione: <br>
 <img width="632" height="195" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Milesight-Home.png"/> <br>
 - Infine, aggiungere un **broker MQTT** sotto _Data Transmission_: <br>
