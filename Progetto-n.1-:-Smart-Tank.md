@@ -322,7 +322,7 @@ Aggiungere il dispositivo:<br>
 <img width="948" height="293" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home7.png"/> <br>
 Inserire i seguenti parametri di configurazione:<br>
 **NOTA**: selezionare l'applicazione appena creata ed il **codec del rispettivo modello** \
-<img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home8.png"/> <br>
+<img width="980" height="800" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home8.png"/> <br>
 
 ## 3. Configurazione sensore
 Generalmente i **sensori LoRaWAN** sono dotati di un **tag NFC** e, solo su alcuni modelli, anche una porta **USB-C** per la configurazione iniziale, spegnere/accendere il dispositivo o visualizzare le relative informazioni. \
