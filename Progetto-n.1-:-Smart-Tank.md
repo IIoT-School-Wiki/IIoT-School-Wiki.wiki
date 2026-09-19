@@ -49,8 +49,8 @@ Lo scopo di questo progetto è quello di sfruttare un sensore ad ultrasuoni per 
     - **Flash**: 8 GB eMMC
 
 ## Software e Hardware utilizzati
-- **Network Software**: Network Server integrato nel gateway Milesight (mod. UG65 ver. 60.0.0.45)
-- **Broker MQTT**: Raspberry Pi 2 Model B
+- **Network Software**: Network Server integrato nel gateway Milesight (mod. UG65 ver. 60.0.0.45);
+- **Broker MQTT**: Raspberry Pi 2 Model B con broker MQTT [_**mosquitto**_](https://mosquitto.org/);
 - **Application**: Laptop HP TPN-C125 con sistema Docker, in esecuzione i container:
     - _Node-RED_
     - _InfluxDB_
