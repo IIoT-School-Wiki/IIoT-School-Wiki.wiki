@@ -55,7 +55,7 @@ Lo scopo di questo progetto è quello di sfruttare un sensore Arduino per l'acce
 
 ## 1. Configurazione Arduino
 ![Circuito Arduino](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Circuito-Arduino.jpg)
-Il circuito Arduino è stato realizzato anche nella rispettiva versione **Tinkercad**. <br>
+Il circuito Arduino facsimile è stato realizzato anche nella rispettiva versione **Tinkercad**. <br>
 ![Circuito Tinkercad](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Tinkercad.png)
 
 Caricare attraverso **Arduino IDE** il [codice](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/auto-energy-saver.ino):
