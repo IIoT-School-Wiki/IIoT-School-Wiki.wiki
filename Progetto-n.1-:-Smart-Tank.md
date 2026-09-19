@@ -310,7 +310,7 @@ Cliccare sulla scheda _Applications_: <br>
 Aggiungere una applicazione: <br>
 <img width="820" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home2.png"/> <br>
 Riempire i campi con i seguenti parametri di configurazione: <br>
-<img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home3.png"/> <br>
+<img width="582" height="198" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home3.png"/> <br>
 Infine, aggiungere un **broker MQTT** sotto _Data Transmission_: <br>
 <img width="560" height="560" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home4.png"/> <br>
 Per il sensore **EM310-UDL-868M** è necessario inserire i seguenti campi per il **Topic**: <br>
