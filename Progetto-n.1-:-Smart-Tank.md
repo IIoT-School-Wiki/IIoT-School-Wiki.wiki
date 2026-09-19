@@ -319,7 +319,7 @@ Per il sensore **EM310-UDL-868M** è necessario inserire i seguenti campi per il
 Per aggiungere il sensore spostarsi sulla scheda _Device_:<br>
 <img width="1440" height="100" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home6.png"/> <br>
 Aggiungere il dispositivo:<br>
-<img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home7.png"/> <br>
+<img width="948" height="293" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home7.png"/> <br>
 Inserire i seguenti parametri di configurazione:<br>
 **NOTA**: selezionare l'applicazione appena creata ed il **codec del rispettivo modello** \
 <img width="860" height="450" alt="Milesight Homepage" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-tank/res/imgs/Milesight-Home8.png"/> <br>
