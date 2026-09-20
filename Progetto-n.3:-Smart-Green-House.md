@@ -1,0 +1,141 @@
+# Smart Green House
+Lo scopo di questo di progetto è quello di sfruttare _tre_ sensori di monitoraggio ambientale per rilevare la qualità dell'aria, l'umidità del terreno e la temperatura esterna. L'infrastruttura di questo progetto si baserà sulle **API RESTful** invece del protocollo MQTT.
+
+## Materiale utilizzato
+- Arduino UNO R2 WiFi;
+- 13x Jumper Maschi;
+- Breadboard;
+- Cavo seriale (Type-B maschio, Type-A maschio);
+- Sensori Arduino:
+  * LED RGB KY-016;
+  * Buzzer Passivo KY-006.
+  * Rotay Encoder KY-040.
+- Un computer per reggere l'infrastruttura ChirpStack;
+- Milesight Gateway LoRaWAN UG65;
+- Sensori LoRa:
+  * Sensore Interno Milesight AM319-HCHO;
+  * Sensore Esterno Milesight EM300-SLD;
+  * Sensore Esterno Ursalink EM500-SWT.
+
+## Specifiche Hardware
+- **Laptop HP TPN-C125**
+    - **OS**: Debian 13 Trixie
+    - **CPU**: Intel Core i7-7500U
+    - **Memory**: 16 GB RAM
+    - **Storage**: HDD 1 TB
+- **Milesight LoRaWAN Gateway**
+    - **Model**: UG65-L04EU-868M-EA
+    - **Region**: EU868
+    - **Firmware Version**: 60.0.0.45
+    - **Hardware Version**: V1.3
+    - **CPU**: Quad-core 1.5 GHz, 64-bit ARM Cortex-A53
+    - **Memory**: 512 MB DDR4 RAM
+    - **Flash**: 8 GB eMMC
+
+## Schema della rete LoRaWAN
+
+
+## 1. Configurazione Arduino
+![Circuito Arduino](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-green-house/res/imgs/Circuito-Arduino.jpg)
+
+## 2. Configurazione Sensori
+Requisiti per la configurazione dei sensori:
+- Installazione dell'app per dispositivi Android "Milesight ToolBox" per la comunicazione con tag NFC;
+- Installazione del software per Windows "ToolBox" per la comunicazione via USB-C
+- Linux con il comando "openssl" installato
+### AM319-HCHO
+- Sul sensore, svitare la vite sul pannello posteriore e sfilarlo delicatamente: <br>
+<img width="660" height="850" alt="Sensore" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Sensore.jpg"/> <br>
+- Inserire il cavo USB-C nella porta sul lato destro del compartimento batterie facendo passare il cavo per condotto del lato sinistro. <br>
+<img width="660" height="850" alt="Sensore" src="https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/auto-energy-saver/res/imgs/Sensore1.jpg"/> <br>
+- Se necessario, premere il tasto di accensione posto sul lato superiore del sensore: \
+<img width="515" height="924" alt="Sensore" src="https://github.com/user-attachments/assets/2ab811da-824b-46c0-b91b-d9e52fd83458" /> <br>
+- Richiudere il pannello serrando a fondo la vite. 
+- Inserire il cavo USB-A nella porta del PC e aprire ToolBox: \
+    - Inserire la password di default "123456" e premere "Save": <br>
+<img width="852" height="603" src="https://github.com/user-attachments/assets/61300e34-adf0-412c-81c0-2e1048487719" /> <br>
+    - Selezionare "LoRaWAN Settings" e segnarsi il DeviceEUI e lo JoinEUI, modificare l'Application Key ed inserire quella restituita dal comando Linux:
+```bash
+$ openssl rand -hex 16
+```
+    - Segnarsi l'Application Key. <br>
+<img width="1217" height="772" src="https://github.com/user-attachments/assets/f0d205e6-763b-4284-9056-4e2146c26c81" /> <br>
+### EM500-SWT
+- Se presente, rimuovere le viti del supporto a muro dal sensore e sfilarlo delicatamente: <br>
+<img width="342" height="228" src="https://github.com/user-attachments/assets/bf540cc9-2447-4740-bd02-e078a442db2c" /> <br>
+<img width="318" height="462" src="https://github.com/user-attachments/assets/b97260eb-f558-484a-9ef2-029f168ef25b" /> <br>
+- Rimuovere le restanti quattro viti, svitare la boccola del sensore e sfilare delicatamente la scheda madre del sensore dal case cilindrico: <br>
+<img width="284" height="416" src="https://github.com/user-attachments/assets/08262df6-553d-4d89-8d54-98c46f803197" /> <br>
+- Tenere premuto il tasto di accensione per 3 secondi fino a quando il LED verde non si accende: <br>
+<img width="574" height="402" src="https://github.com/user-attachments/assets/d2ae89fa-5c14-4331-8ec2-40ddc8da7ed2" /> <br>
+- Ripetere le stesse operazioni con il software ToolBox come mostrato in precedenza e staccare il cavo dalla porta USB-C;
+- Reinserire delicatamente la scheda madre nel case cilindrico **dal lato del tag NFC**, serrare a fondo le quattro viti: <br>
+<img width="428" height="368" src="https://github.com/user-attachments/assets/0ae63226-1dcb-4481-8eac-761dd25ed9f3" /> <br>
+- Reinserire il supporto a muro serrando le due viti.
+### EM300-SLD
+- Rimuovere le quattro viti e sfilare il pannello posteriore del sensore: <br>
+<img width="434" height="515" alt="image" src="https://github.com/user-attachments/assets/1a9c675d-ddbb-46be-827c-f0622e9d9f61" /> <br>
+- Tenere premuto il tasto di accensione per 3 secondi fino a quando il LED verde non si accende: <br>
+<img width="382" height="447" alt="image" src="https://github.com/user-attachments/assets/6468ec85-4c72-4e99-b3c9-f06753153587" /> <br>
+- Con un telefono Android avviare l'app Milesight ToolBox, cliccare il tasto di scansione NFC centrale e avvicinare il retro del telefono al tag NFC del sensore;
+- Ripetere le stesse operazioni con l'app ToolBox come mostrato in precedenza, salvare e scrivere le modifiche via NFC al sensore;
+- Reinserire il pannello e serrare a fondo le quattro viti.
+
+## 3. Configurazione Gateway
+- Disabilitare il **Network Server** integrato in Milesight: <br>
+<img width="789" height="544" alt="image" src="https://github.com/user-attachments/assets/3034c471-9577-4e19-84c9-edd98560b93a" /> <br>
+- Aggiungere un altro Network Server ChirpStack sostituendo il rispettivo l'indirizzo IPv4 (mostrato in figura) con quello presente nella vostra rete locale: <br>
+<img width="978" height="472" alt="image" src="https://github.com/user-attachments/assets/2ac3c5e8-71a1-433e-b3fc-a8ff06c77878" /> <br>
+- Salvare e applicare: <br>
+<img width="1556" height="827" alt="image" src="https://github.com/user-attachments/assets/89494924-897a-4224-9847-3824c17163bf" /> <br>
+- Attendere che il gateway si aggiunga al server ChirpStack:
+
+## 4. Configurazione ChirpStack
+- Accedere via browser web all'indirizzo IPv4 locale del server ChirpStack sulla porta _8080_:
+- Accedere con le credenziali di default:
+```text
+Username: admin
+Password: admin
+```
+### Aggiungere un Gateway LoRaWAN
+- Spostarsi sulla sezione _"Tenant"_ e selezionare _"Gateways"_: <br>
+<img width="1866" height="834" alt="image" src="https://github.com/user-attachments/assets/31a943bb-ab25-43c4-8425-e0c43dd9a087" /> <br>
+- Aggiungere un Gateway: <br>
+<img width="1918" height="836" alt="image" src="https://github.com/user-attachments/assets/6d553620-5bb6-45ed-bf27-ad2ce57d66c4" /> <br>
+- Inserire il nome del Gateway e il devEUI: <br>
+<img width="1883" height="831" alt="image" src="https://github.com/user-attachments/assets/ebbfe5fe-6679-4cb5-bf07-230cb7142ed4" /> <br>
+- Cliccare "Submit" e attendere che il Gateway venga rilevato: <br>
+<img width="1865" height="834" alt="image" src="https://github.com/user-attachments/assets/2f40329b-b3de-44aa-8766-6aa870a70c37" /> <br>
+<img width="1919" height="841" alt="image" src="https://github.com/user-attachments/assets/87f501b5-ac64-4dbc-9cb8-3584e160b3c2" /> <br>
+
+### Aggiungere i tre sensori
+Per ogni sensore è necessario aggiungere i rispettivi **Codec JavaScript**: <br>
+- Cliccare sotto la sezione _"Tenants"_ la voce _"Device Profiles"_ e selezionare _"Add device profile"_: <br>
+<img width="1896" height="837" alt="image" src="https://github.com/user-attachments/assets/53ebff3c-57fe-4442-b300-7ddc748e25e2" /> <br>
+- Per esempio, per il sensore interno AM319-HCHO è necessario inserire quanto segue: <br>
+<img width="1856" height="716" alt="image" src="https://github.com/user-attachments/assets/53a19bd8-7219-4850-82c1-1b32192b0ac3" /> <br>
+**NOTA**: _lasciare i **parametri di revisione regionali** e il resto con i valori di default._ <br>
+- Cliccare _"Submit"_ in basso;
+- Spostarsi sulla scheda _"Payload codec"_ e selezionare dal menù a tendina _"JavaScript functions"_: <br>
+<img width="1816" height="791" alt="image" src="https://github.com/user-attachments/assets/2c45bede-301f-46b9-b558-4314833238db" /> <br>
+- Incollare nel riquadro _"Codec function"_ il decoder JavaScript del rispettivo modello reperibile alla pagina ufficiale GitHub di Milesight. Ad esempio per il sensore interno AM319-HCHO, il codec da copiare e incollare su ChirpStack sarà quello mostrato in figura: <br>
+<img width="1861" height="823" alt="image" src="https://github.com/user-attachments/assets/807a13a3-44cb-488d-9930-a8b2c107a107" /> <br>
+<img width="1484" height="761" alt="image" src="https://github.com/user-attachments/assets/dbafe1e1-557d-48bd-97eb-003713faa74e" /> <br>
+- Cliccare nuovamente _"Submit"_ in basso;
+- Ripetere la stessa procedura per i sensori restanti;
+- Una volta terminata la creazione dei profili per tutti e tre i sensori, spostarsi su _"Applications"_ e aggiungere una applicazione: <br>
+<img width="1893" height="833" alt="image" src="https://github.com/user-attachments/assets/71680330-ee74-4850-bb7f-d88012558f5e" /> <br>
+- Inserire il nome dell'applicazione: <br>
+<img width="1919" height="839" alt="image" src="https://github.com/user-attachments/assets/a8bf8d7b-38e6-4e1f-a29e-2abbf8efd8f5" /> <br>
+- Aggiungere i rispettivi tre dispositivi, inserendo tutti i valori richiesti segnati [in precedenza]: <br>
+<img width="1919" height="785" alt="image" src="https://github.com/user-attachments/assets/c69eb407-7a29-42e6-a843-d67cd97f7d74" /> <br>
+
+
+
+
+
+
+
+
+
+
