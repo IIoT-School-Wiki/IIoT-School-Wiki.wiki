@@ -9,3 +9,19 @@
 È un **bridge** (_ponte_) che converte i messaggi ricevuti dal **Semtech UDP Packet Forwarder** o dal **Semtech Basics Station** in MQTT. Può essere installaro sul gateway o nel Cloud.
 ## ChirpStack
 È un **LoRaWAN Network Server** _open source_. Fornisce una interfaccia web per la gestione dei gateway, dispositivi ed i _"Tenats"_, può impostare delle **integrazioni dati** con la maggior parte dei fornitori Cloud, database e servizi comunemente usati per la gestione dei dati del dispositivo. **ChirpStack** fornisce una API basata su **gRPC** che può essere impiegata per integrare o estendere **ChirpStack**.
+
+# Istanza di Docker
+Per poter installare ChirpStack su un container Docker è necessario clonare la repository tramite il comando **git**:
+```bash
+git clone https://github.com/chirpstack/chirpstack-docker.git
+cd chirpstack-docker
+sudo docker compose up
+```
+## Configurazione
+Di default la regione **EU868** è configurata, ma può essere convertita in una qualsiasi regione supportata.
+## (Opzionale) Importare i profili dispositivo ChirpStack
+Per clonare i profili dispositivo da GitHub basta eseguire:
+```bash
+make import-device-profiles
+```
+
