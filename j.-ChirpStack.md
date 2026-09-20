@@ -2,7 +2,7 @@
 
 # Componenti
 ## ChirpStack Concentratord
-È è un _LoRa concentrator deamon open source_. Espone una **API basata su ZeroMQ** che può essre impiegata per una o più **Forwarder Applications** per interagire con l'hardware del gateway.
+È un _LoRa concentrator deamon open source_. Espone una **API basata su ZeroMQ** che può essre impiegata per una o più **Forwarder Applications** per interagire con l'hardware del gateway.
 ## ChirpStack MQTT Forwarder
 È un **Packet Forwarder** _open source_ basato su **Protobuf** o su **JSON MQTT**, che può essere impiegato sia come **Packet Forwarder Semtech UDP** o come **ChirpStack Concentratord** come backend del gateway.
 ## ChirpStack Gateway Bridge
