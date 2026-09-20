@@ -554,5 +554,3 @@ out.payload = {
 };
 return out;
 ```
-
-# Risultato finale
