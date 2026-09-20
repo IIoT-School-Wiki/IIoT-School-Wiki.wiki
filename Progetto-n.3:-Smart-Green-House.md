@@ -100,24 +100,24 @@ Password: admin
 ```
 ### Aggiungere un Gateway LoRaWAN
 - Spostarsi sulla sezione _"Tenant"_ e selezionare _"Gateways"_: <br>
-<img width="1866" height="834" alt="image" src="https://github.com/user-attachments/assets/31a943bb-ab25-43c4-8425-e0c43dd9a087" /> <br>
+<img width="616" height="334" alt="image" src="https://github.com/user-attachments/assets/31a943bb-ab25-43c4-8425-e0c43dd9a087" /> <br>
 - Aggiungere un Gateway: <br>
-<img width="1918" height="836" alt="image" src="https://github.com/user-attachments/assets/6d553620-5bb6-45ed-bf27-ad2ce57d66c4" /> <br>
+<img width="618" height="336" alt="image" src="https://github.com/user-attachments/assets/6d553620-5bb6-45ed-bf27-ad2ce57d66c4" /> <br>
 - Inserire il nome del Gateway e il devEUI: <br>
-<img width="1883" height="831" alt="image" src="https://github.com/user-attachments/assets/ebbfe5fe-6679-4cb5-bf07-230cb7142ed4" /> <br>
+<img width="600" height="331" alt="image" src="https://github.com/user-attachments/assets/ebbfe5fe-6679-4cb5-bf07-230cb7142ed4" /> <br>
 - Cliccare "Submit" e attendere che il Gateway venga rilevato: <br>
-<img width="1865" height="834" alt="image" src="https://github.com/user-attachments/assets/2f40329b-b3de-44aa-8766-6aa870a70c37" /> <br>
-<img width="1919" height="841" alt="image" src="https://github.com/user-attachments/assets/87f501b5-ac64-4dbc-9cb8-3584e160b3c2" /> <br>
+<img width="616" height="334" alt="image" src="https://github.com/user-attachments/assets/2f40329b-b3de-44aa-8766-6aa870a70c37" /> <br>
+<img width="619" height="341" alt="image" src="https://github.com/user-attachments/assets/87f501b5-ac64-4dbc-9cb8-3584e160b3c2" /> <br>
 ### Aggiungere i tre sensori
 Per ogni sensore è necessario aggiungere i rispettivi **Codec JavaScript**: <br>
 - Cliccare sotto la sezione _"Tenants"_ la voce _"Device Profiles"_ e selezionare _"Add device profile"_: <br>
-<img width="1896" height="837" alt="image" src="https://github.com/user-attachments/assets/53ebff3c-57fe-4442-b300-7ddc748e25e2" /> <br>
+<img width="618" height="337" alt="image" src="https://github.com/user-attachments/assets/53ebff3c-57fe-4442-b300-7ddc748e25e2" /> <br>
 - Per esempio, per il sensore interno AM319-HCHO è necessario inserire quanto segue: <br>
-<img width="1856" height="716" alt="image" src="https://github.com/user-attachments/assets/53a19bd8-7219-4850-82c1-1b32192b0ac3" /> <br>
+<img width="856" height="716" alt="image" src="https://github.com/user-attachments/assets/53a19bd8-7219-4850-82c1-1b32192b0ac3" /> <br>
 **NOTA**: _lasciare i **parametri di revisione regionali** e il resto con i valori di default._ <br>
 - Cliccare _"Submit"_ in basso;
 - Spostarsi sulla scheda _"Payload codec"_ e selezionare dal menù a tendina _"JavaScript functions"_: <br>
-<img width="1816" height="791" alt="image" src="https://github.com/user-attachments/assets/2c45bede-301f-46b9-b558-4314833238db" /> <br>
+<img width="900" height="791" alt="image" src="https://github.com/user-attachments/assets/2c45bede-301f-46b9-b558-4314833238db" /> <br>
 - Incollare nel riquadro _"Codec function"_ il decoder JavaScript del rispettivo modello reperibile alla pagina ufficiale GitHub di Milesight. Ad esempio per il sensore interno AM319-HCHO, il codec da copiare e incollare su ChirpStack sarà quello mostrato in figura: <br>
 <img width="1861" height="823" alt="image" src="https://github.com/user-attachments/assets/807a13a3-44cb-488d-9930-a8b2c107a107" /> <br>
 <img width="1484" height="761" alt="image" src="https://github.com/user-attachments/assets/dbafe1e1-557d-48bd-97eb-003713faa74e" /> <br>
@@ -140,6 +140,14 @@ Per ogni sensore è necessario aggiungere i rispettivi **Codec JavaScript**: <br
 - Cliccare _"Submit"_ per salvare le modifiche.
 
 ## 4. Configurazione Node-RED
+<img width="1185" height="256" alt="image" src="https://github.com/user-attachments/assets/63ccae7b-5c37-490f-b7ec-4bf31bb94696" /> <br>
+Il flusso Node-RED è responsabile della gestione e archiviazione delle richieste del server ChirpStack e dell'invio dei dati ad Arduino attraverso una semplice architettura basata sulle API RESTful. Nello specifico sfrutta **due endpoint HTTP** distinti:
+- **Endpoint di scrittura (Metodo POST /chirpstack-data)**: funziona come un webhook in ricezione. ChirpStack invia tramite metodo POST i dati dei sensori LoRaWAN al server Node-RED che li elabora e li memorizza nello stato globale; <br>
+<img width="597" height="722" alt="image" src="https://github.com/user-attachments/assets/faba2163-f3fa-4acd-a7cf-c6e46bb3aa98" /> <br>
+<img width="596" height="722" alt="image" src="https://github.com/user-attachments/assets/b8147315-e697-4fad-a6e5-fb316f1ff679" /> <br>
+<img width="636" height="723" alt="image" src="https://github.com/user-attachments/assets/55861e3b-f867-4489-bcb6-f889f9582683" /> <br>
+- **Endpoint di lettura (Metodo GET /arduino-status)**: Funziona come risorsa in _sola lettura_. Un client esterno **Arduino** effettua una richiesta GET per prelevare l'ultimo stato dei sensori sotto forma di **oggetto JSON**.
+<img width="599" height="726" alt="image" src="https://github.com/user-attachments/assets/42a6b85e-13f1-499d-b936-ea5369da326a" /> <br>
 
 
 
