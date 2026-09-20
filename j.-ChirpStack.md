@@ -8,4 +8,4 @@
 ## ChirpStack Gateway Bridge
 È un **bridge** (_ponte_) che converte i messaggi ricevuti dal **Semtech UDP Packet Forwarder** o dal **Semtech Basics Station** in MQTT. Può essere installaro sul gateway o nel Cloud.
 ## ChirpStack
-È un **LoRaWAN Network Server** _open source_. Fornisce una interfaccia web per la gestione dei gateway, dispositivi ed i _"tenats"_, può impostare delle **integrazioni dati** con la maggior parte dei fornitori Cloud, database e servizi comunemente usati per la gestione dei dati del dispositivo. **ChirpStack** fornisce una API basata su **gRPC** che può essere impiegata per integrare o estendere **ChirpStack**.
+È un **LoRaWAN Network Server** _open source_. Fornisce una interfaccia web per la gestione dei gateway, dispositivi ed i _"Tenats"_, può impostare delle **integrazioni dati** con la maggior parte dei fornitori Cloud, database e servizi comunemente usati per la gestione dei dati del dispositivo. **ChirpStack** fornisce una API basata su **gRPC** che può essere impiegata per integrare o estendere **ChirpStack**.
