@@ -33,7 +33,7 @@ Lo scopo di questo di progetto è quello di sfruttare _tre_ sensori di monitorag
     - **Flash**: 8 GB eMMC
 
 ## Schema della rete LoRaWAN
-<img width="1882" height="1288" src="https://github.com/user-attachments/assets/5d35812d-669d-44c8-8d7a-f3d0d35f0acd" />
+<img width="882" height="588" src="https://github.com/user-attachments/assets/5d35812d-669d-44c8-8d7a-f3d0d35f0acd" />
 
 ## 1. Configurazione Arduino
 ![Circuito Arduino](https://github.com/mrnightwatch1141/IIoT-School-Wiki/blob/main/projects/smart-green-house/res/imgs/Circuito-Arduino.jpg) <br>
