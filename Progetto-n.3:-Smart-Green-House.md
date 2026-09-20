@@ -398,10 +398,78 @@ Il flusso Node-RED è responsabile della gestione e archiviazione delle richiest
 - **Endpoint di scrittura (Metodo POST /chirpstack-data)**: funziona come un webhook in ricezione. ChirpStack invia tramite metodo POST i dati dei sensori LoRaWAN al server Node-RED che li elabora e li memorizza nello stato globale; <br>
 <img width="597" height="722" alt="image" src="https://github.com/user-attachments/assets/faba2163-f3fa-4acd-a7cf-c6e46bb3aa98" /> <br>
 <img width="596" height="722" alt="image" src="https://github.com/user-attachments/assets/b8147315-e697-4fad-a6e5-fb316f1ff679" /> <br>
+```javascript
+/*
+Angelo De Florio
+extract_data.js
+
+Funzione che estrae i dati JSON di ChirpStack
+*/
+let payload = msg.payload;
+let devEUI;
+// Estrazione del devEUI
+if (payload.deviceInfo) {
+    devEUI = payload.deviceInfo.devEui;
+} else {
+    devEUI = "Sconosciuto";
+}
+let data = payload.object;
+
+let sensorType     =  "Unknown";
+let extractedValue =  null;
+let metricName     =  "";
+
+// Controllo per il sensore Ursalink EM500-SWL (Umidità del terreno)
+if (data && data.moisture !== undefined) {
+    sensorType     = "Ursalink EM500-SWL | Terreno";
+    extractedValue = data.moisture;
+    metricName     = "% Umidità suolo";
+}
+// Controllo per il sensore Milesight AM319-HCHO (HCHO)
+else if (data && data.hcho !== undefined) {
+    sensorType     = "Milesight AM319-HCHO | HCHO";
+    extractedValue = data.hcho;
+    metricName     = "mg/m^3 HCHO";
+}
+// Controllo per il sensore Milesight EM300-SDL (Leak)
+else if (data && data.leakage_status !== undefined) {
+    sensorType     = "Milesight EM300-SDL | Leakage Status";
+    extractedValue = data.leakage_status;
+}
+
+// Creazione del payload JSON con tutti i dati
+msg.payload = {
+    devEUI : devEUI,
+    sensor : sensorType,
+    value  : extractedValue,
+    unit   : metricName,
+    raw    : data
+};
+
+return msg;
+```
 <img width="636" height="723" alt="image" src="https://github.com/user-attachments/assets/55861e3b-f867-4489-bcb6-f889f9582683" /> <br>
 - **Endpoint di lettura (Metodo GET /arduino-status)**: Funziona come risorsa in _sola lettura_. Un client esterno **Arduino** effettua una richiesta GET per prelevare l'ultimo stato dei sensori sotto forma di **oggetto JSON**.
 <img width="599" height="726" alt="image" src="https://github.com/user-attachments/assets/42a6b85e-13f1-499d-b936-ea5369da326a" /> <br>
+```javascript
+/*
+Angelo De Florio
+recover_sensor_value.js
 
+Funzione che recupera l'ultimo
+valore salvato dai sensori
+*/
+let val = global.get("sensor_value") || 0;
+let sensorName = global.get("sensor_name") || "Unknown";
+
+// Risposta JSON da inviare all'Arduino
+msg.payload = {
+    sensor : sensorName,
+    value  : val
+};
+
+return msg;
+```
 
 
 
