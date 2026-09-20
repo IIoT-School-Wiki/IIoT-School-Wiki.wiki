@@ -9,7 +9,7 @@ I container possono basarsi sulle **immagini** ossia dei _modelli immutabili_ ch
 A differenza delle macchine virtuali tradizionali, i **container** non duplicano l'intero sistema operativo, ma condividono il **kernel (il nucleo del sistema operativo)** del sistema host, risultando molto più veloci ed efficienti.
 
 # Installazione su sistema Linux
-Per installare **Docker** ed il relativo plugin **docker compose** è possibile seguire i seguenti passaggi:
+Per installare **Docker** ed il relativo plugin **docker compose** su sistemi basati su Debian GNU/Linux è possibile seguire i seguenti passaggi:
 1. Impostare la repository **apt** di Docker:
 ```bash
 # Add Docker's official GPG key:
