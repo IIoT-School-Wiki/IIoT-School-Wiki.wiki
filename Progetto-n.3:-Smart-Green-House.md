@@ -124,14 +124,20 @@ Per ogni sensore è necessario aggiungere i rispettivi **Codec JavaScript**: <br
 - Cliccare nuovamente _"Submit"_ in basso;
 - Ripetere la stessa procedura per i sensori restanti;
 - Una volta terminata la creazione dei profili per tutti e tre i sensori, spostarsi su _"Applications"_ e aggiungere una applicazione: <br>
-<img width="1893" height="833" alt="image" src="https://github.com/user-attachments/assets/71680330-ee74-4850-bb7f-d88012558f5e" /> <br>
+<img width="900" height="833" src="https://github.com/user-attachments/assets/71680330-ee74-4850-bb7f-d88012558f5e" /> <br>
 - Inserire il nome dell'applicazione: <br>
-<img width="1919" height="839" alt="image" src="https://github.com/user-attachments/assets/a8bf8d7b-38e6-4e1f-a29e-2abbf8efd8f5" /> <br>
+<img width="919" height="839" src="https://github.com/user-attachments/assets/a8bf8d7b-38e6-4e1f-a29e-2abbf8efd8f5" /> <br>
 - Aggiungere i rispettivi tre dispositivi, inserendo tutti i valori richiesti segnati [in precedenza](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/Progetto-n.3:-Smart-Green-House#2-configurazione-sensori): <br>
-<img width="1919" height="785" alt="image" src="https://github.com/user-attachments/assets/c69eb407-7a29-42e6-a843-d67cd97f7d74" /> <br>
-<img width="1883" height="810" alt="image" src="https://github.com/user-attachments/assets/efef4291-33bf-4aa7-a2a9-c517e3b93a24" /> <br>
-<img width="1919" height="788" alt="image" src="https://github.com/user-attachments/assets/8902f8dc-621d-4acd-ad85-787e307b3151" /> <br>
+<img width="919" height="785" src="https://github.com/user-attachments/assets/c69eb407-7a29-42e6-a843-d67cd97f7d74" /> <br>
+<img width="900" height="810" src="https://github.com/user-attachments/assets/efef4291-33bf-4aa7-a2a9-c517e3b93a24" /> <br>
+<img width="919" height="788" src="https://github.com/user-attachments/assets/8902f8dc-621d-4acd-ad85-787e307b3151" /> <br>
 - Ripetere la stessa procedura per i sensori restanti e attendere che spediscano i primi payload.
+### Integrazione HTTP
+- Sulla schermata principale dell'applicazione spostarsi sulla scheda _"Integrations"_ e selezionare **HTTP**: <br>
+<img width="1890" height="828" alt="image" src="https://github.com/user-attachments/assets/f47dce0d-56ca-4722-9913-71f0ed36d71c" /> <br>
+- Inserire il la codifica del payload in JSON e l'indirizzo IP locale dell'istanza di Node-RED:
+<img width="1890" height="823" alt="image" src="https://github.com/user-attachments/assets/62957772-7bfc-4ab0-972b-1daf6acdfa7a" /> <br>
+- Cliccare _"Submit"_ per salvare le modifiche.
 
 ## 4. Configurazione Node-RED
 
