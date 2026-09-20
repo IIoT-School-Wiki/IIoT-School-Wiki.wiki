@@ -84,6 +84,7 @@ $ openssl rand -hex 16
 ## 3. Configurazione Gateway
 - Disabilitare il **Network Server** integrato in Milesight: <br>
 <img width="789" height="544" alt="image" src="https://github.com/user-attachments/assets/3034c471-9577-4e19-84c9-edd98560b93a" /> <br>
+<img width="1030" height="396" alt="image" src="https://github.com/user-attachments/assets/522e6841-f44e-4cba-8fb9-444316ffea45" /> <br>
 - Aggiungere un altro Network Server ChirpStack sostituendo il rispettivo l'indirizzo IPv4 (mostrato in figura) con quello presente nella vostra rete locale: <br>
 <img width="978" height="472" alt="image" src="https://github.com/user-attachments/assets/2ac3c5e8-71a1-433e-b3fc-a8ff06c77878" /> <br>
 - Salvare e applicare: <br>
@@ -107,7 +108,6 @@ Password: admin
 - Cliccare "Submit" e attendere che il Gateway venga rilevato: <br>
 <img width="1865" height="834" alt="image" src="https://github.com/user-attachments/assets/2f40329b-b3de-44aa-8766-6aa870a70c37" /> <br>
 <img width="1919" height="841" alt="image" src="https://github.com/user-attachments/assets/87f501b5-ac64-4dbc-9cb8-3584e160b3c2" /> <br>
-
 ### Aggiungere i tre sensori
 Per ogni sensore è necessario aggiungere i rispettivi **Codec JavaScript**: <br>
 - Cliccare sotto la sezione _"Tenants"_ la voce _"Device Profiles"_ e selezionare _"Add device profile"_: <br>
