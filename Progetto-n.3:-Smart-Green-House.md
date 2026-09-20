@@ -127,8 +127,14 @@ Per ogni sensore è necessario aggiungere i rispettivi **Codec JavaScript**: <br
 <img width="1893" height="833" alt="image" src="https://github.com/user-attachments/assets/71680330-ee74-4850-bb7f-d88012558f5e" /> <br>
 - Inserire il nome dell'applicazione: <br>
 <img width="1919" height="839" alt="image" src="https://github.com/user-attachments/assets/a8bf8d7b-38e6-4e1f-a29e-2abbf8efd8f5" /> <br>
-- Aggiungere i rispettivi tre dispositivi, inserendo tutti i valori richiesti segnati [in precedenza]: <br>
+- Aggiungere i rispettivi tre dispositivi, inserendo tutti i valori richiesti segnati [in precedenza](https://github.com/mrnightwatch1141/IIoT-School-Wiki/wiki/Progetto-n.3:-Smart-Green-House#2-configurazione-sensori): <br>
 <img width="1919" height="785" alt="image" src="https://github.com/user-attachments/assets/c69eb407-7a29-42e6-a843-d67cd97f7d74" /> <br>
+<img width="1883" height="810" alt="image" src="https://github.com/user-attachments/assets/efef4291-33bf-4aa7-a2a9-c517e3b93a24" /> <br>
+<img width="1919" height="788" alt="image" src="https://github.com/user-attachments/assets/8902f8dc-621d-4acd-ad85-787e307b3151" /> <br>
+- Ripetere la stessa procedura per i sensori restanti e attendere che spediscano i primi payload.
+
+## 4. Configurazione Node-RED
+
 
 
 
