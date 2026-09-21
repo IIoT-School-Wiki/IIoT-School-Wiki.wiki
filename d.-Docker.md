@@ -9,7 +9,7 @@ I container possono basarsi sulle **immagini** ossia dei _modelli immutabili_ ch
 A differenza delle macchine virtuali tradizionali, i **container** non duplicano l'intero sistema operativo, ma condividono il **kernel (il nucleo del sistema operativo)** del sistema host, risultando molto più veloci ed efficienti.
 
 # Installazione su sistemi Debian GNU/Linux e simili
-**NOTA**: Identificare prima la distro in utilizzo con uno dei seguenti comandi:
+**NOTA**: Identificare prima la distrubuzione Linux in utilizzo con uno dei seguenti comandi:
 ```bash
 $ cat /proc/version
 $ uname -a
