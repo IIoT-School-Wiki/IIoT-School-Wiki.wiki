@@ -3,7 +3,8 @@
 - 433 MHz;
 - 868 MHz (Europa);
 - 915 MHz (America).
-Questa tecnologia consente trasmissione a lungo raggio a basso consumo energetico.\
+
+Questa tecnologia consente trasmissione a lungo raggio a basso consumo energetico. <br>
 Facendo riferimento al **modello ISO/OSI**, la **tecnologia LoRa** è presentata in due parti:
 - Lo **strato fisico, LoRa**;
 - **LoRaWAN (Long Range Wide Area Network)**.
